@@ -1,0 +1,38 @@
+id: power_measurement
+title: Power
+description: >
+  The electrical power through a device or circuit right now: positive into
+  it (what it uses), below zero out of it (what a solar inverter produces, a
+  home battery discharges, a grid meter returns to the grid), the same ways
+  as its `energy_meter`'s `imported` and `exported`.
+status: stable
+matter: {cluster: 0x0090, name: Electrical Power Measurement, note: "Matter stores milliwatts, millivolts and milliamperes."}
+values:
+  - id: power
+    title: Power
+    type: number
+    unit: watt
+    min: -1000000
+    max: 1000000
+    decimals: 1
+    changes: periodic
+    statistics: measurement
+  - id: voltage
+    title: Voltage
+    type: number
+    unit: volt
+    min: 0
+    max: 1000
+    decimals: 1
+    changes: periodic
+    optional: true
+  - id: current
+    title: Current
+    type: number
+    unit: ampere
+    min: 0
+    max: 1000
+    decimals: 2
+    changes: periodic
+    optional: true
+suggests_kinds: [plug, power_meter]

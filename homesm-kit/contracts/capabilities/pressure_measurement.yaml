@@ -1,0 +1,16 @@
+id: pressure_measurement
+title: Air pressure
+description: The air pressure.
+status: stable
+matter: {cluster: 0x0403, name: Pressure Measurement, note: "Matter stores tenths of a kilopascal; the module converts to hectopascal."}
+values:
+  - id: pressure
+    title: Air pressure
+    type: number
+    unit: hectopascal
+    min: 0
+    max: 1200
+    decimals: 1
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [climate_sensor]

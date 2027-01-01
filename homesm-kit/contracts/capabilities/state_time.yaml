@@ -1,0 +1,31 @@
+id: state_time
+title: Time in a state
+description: >
+  How long a value of the home was in a state over a stretch of time (today,
+  this week, the last 24 hours), the share of the stretch that is, and how
+  many times it came into the state: a helper that the core works out from
+  the history it keeps. While the value is in the state, time grows and is
+  written again each minute.
+status: stable
+values:
+  - id: time
+    title: Time in the state
+    type: number
+    unit: second
+    min: 0
+    changes: on-change
+    statistics: measurement
+  - id: share
+    title: Share of the time
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    changes: on-change
+  - id: count
+    title: Times it came into the state
+    type: integer
+    unit: count
+    min: 0
+    changes: on-change
+suggests_kinds: [helper]

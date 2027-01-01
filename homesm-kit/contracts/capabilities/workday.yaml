@@ -1,0 +1,31 @@
+id: workday
+title: Workday
+description: >
+  Whether a day is a workday at the home: a working day of the week that is
+  no public holiday of the home's country and region, with days of the
+  home's own added or taken away. holiday is today's public holiday's name,
+  none on other days; next_holiday and next_holiday_on are the next one
+  after today and the start of its day. It changes at midnight.
+status: stable
+values:
+  - id: today
+    title: Today is a workday
+    type: boolean
+    changes: on-change
+  - id: tomorrow
+    title: Tomorrow is a workday
+    type: boolean
+    changes: on-change
+  - id: holiday
+    title: Today's holiday
+    type: text
+    changes: on-change
+  - id: next_holiday
+    title: Next holiday
+    type: text
+    changes: on-change
+  - id: next_holiday_on
+    title: Next holiday on
+    type: instant
+    changes: on-change
+suggests_kinds: [helper]

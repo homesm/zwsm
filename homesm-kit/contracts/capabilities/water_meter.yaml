@@ -1,0 +1,39 @@
+id: water_meter
+title: Water meter
+description: >
+  The water a meter counted since it started counting, in litres (a meter's
+  m³ are 1,000 L each), the flow now, in litres a minute (60 L/h and
+  0.06 m³/h are 1 L/min), and the water's temperature, each where the meter
+  tells it. A meter of the home's water and one of a single tap or
+  of the hot water alone are both this; the part's label says which.
+status: stable
+values:
+  - id: volume
+    title: Water used
+    type: number
+    unit: litre
+    min: 0
+    decimals: 1
+    changes: periodic
+    statistics: total
+  - id: flow
+    title: Flow
+    type: number
+    unit: litre_per_minute
+    min: 0
+    max: 1000
+    decimals: 3
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: temperature
+    title: Water temperature
+    type: number
+    unit: celsius
+    min: 0
+    max: 100
+    decimals: 1
+    changes: periodic
+    statistics: measurement
+    optional: true
+suggests_kinds: [water_meter]

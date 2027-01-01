@@ -1,0 +1,32 @@
+id: reachability
+title: Answers on the network
+description: >
+  Whether a machine at an address answers on the network, asked every so
+  often (an ICMP echo, a ping, where the system allows it), and how long its
+  answer took to come back. A machine that is asleep, off or gone does not
+  answer; one whose firewall drops pings does not either.
+status: stable
+values:
+  - id: reachable
+    title: Answers
+    type: boolean
+    changes: on-change
+  - id: round_trip
+    title: Answer time
+    type: number
+    unit: second
+    min: 0
+    decimals: 3
+    changes: periodic
+    optional: true
+    statistics: measurement
+  - id: loss
+    title: Unanswered
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    optional: true
+suggests_kinds: [computer]

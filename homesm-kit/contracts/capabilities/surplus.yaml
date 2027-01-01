@@ -1,0 +1,41 @@
+id: surplus
+title: Surplus manager
+description: >
+  The home's surplus manager, a helper of the home's own that switches loads
+  on when the home has power to spare and off when it has none, in their
+  order. Its part `main` has power, the surplus now: the power returned to
+  the grid, plus what the batteries charge while their level is at or above
+  the helper's minimum, less its margin; below zero while the home draws
+  from the grid, none while the grid's figures are stale. It also has
+  active, how many loads it runs now. Each load is a part `load_<n>` in the
+  helper's order with `onoff`'s on, as the load reports it, and reason:
+  surplus (on, on the surplus), daily (on, for its daily minutes), off,
+  held (something else switched it, and the helper leaves it) or stale (the
+  grid's figures are older than 60 s, so nothing goes on for the surplus).
+status: stable
+values:
+  - id: power
+    title: Surplus
+    type: number
+    unit: watt
+    min: -1000000
+    max: 1000000
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: active
+    title: Loads on
+    type: integer
+    unit: count
+    min: 0
+    max: 10
+    changes: on-change
+    optional: true
+  - id: reason
+    title: Why on or off
+    type: enum
+    options: [surplus, daily, off, held, stale]
+    changes: on-change
+    optional: true
+suggests_kinds: [helper]

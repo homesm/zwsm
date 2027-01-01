@@ -1,0 +1,12 @@
+id: flag
+title: True or false
+description: >
+  A true or false value that HomeSM works out by itself: whether a weekly
+  schedule is on now, whether a value is above a limit.
+status: stable
+values:
+  - id: on
+    title: On
+    type: boolean
+    changes: on-change
+suggests_kinds: [helper]

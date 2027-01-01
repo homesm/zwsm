@@ -1,0 +1,240 @@
+id: reading
+title: Reading
+description: >
+  A value a device reports that no other capability names: a car's range,
+  a boiler's flow temperature, a filter's hours left, a pump's flow, a
+  status word. A part has one reading, and its label says what it is
+  ("Range", "Flow temperature"). It reports one of the values below: a
+  plain number, a quantity in its stored unit, a total the device counts
+  (an odometer, a water meter, hours run, energy fed in), which may also
+  start again or go back, or a text of at most 255 characters.
+  A value another capability names (a room's temperature, a plug's power)
+  goes there, not here.
+status: stable
+values:
+  - id: number
+    title: Number
+    type: number
+    unit: count
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: ratio
+    title: Share
+    type: number
+    unit: percent
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: temperature
+    title: Temperature
+    type: number
+    unit: celsius
+    decimals: 1
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: length
+    title: Length
+    type: number
+    unit: metre
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: time
+    title: Duration
+    type: number
+    unit: second
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: speed
+    title: Speed
+    type: number
+    unit: metre_per_second
+    decimals: 1
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: pressure
+    title: Pressure
+    type: number
+    unit: hectopascal
+    decimals: 1
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: power
+    title: Power
+    type: number
+    unit: watt
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: energy
+    title: Energy
+    type: number
+    unit: watt_hour
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: voltage
+    title: Voltage
+    type: number
+    unit: volt
+    decimals: 1
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: current
+    title: Current
+    type: number
+    unit: ampere
+    decimals: 2
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: frequency
+    title: Frequency
+    type: number
+    unit: hertz
+    decimals: 1
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: volume
+    title: Volume
+    type: number
+    unit: litre
+    decimals: 1
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: volume_flow
+    title: Flow
+    type: number
+    unit: litre_per_minute
+    decimals: 1
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: mass
+    title: Weight
+    type: number
+    unit: kilogram
+    decimals: 2
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: illuminance
+    title: Light level
+    type: number
+    unit: lux
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: concentration
+    title: Concentration
+    type: number
+    unit: ppm
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: mass_concentration
+    title: Particles
+    type: number
+    unit: microgram_per_cubic_metre
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: data
+    title: Data
+    type: number
+    unit: byte
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: angle
+    title: Angle
+    type: number
+    unit: degree
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: irradiance
+    title: Sunlight
+    type: number
+    unit: watt_per_square_metre
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: sound_level
+    title: Sound level
+    type: number
+    unit: decibel
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: signal
+    title: Signal
+    type: number
+    unit: dbm
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+    optional: true
+  - id: count_total
+    title: Count so far
+    type: number
+    unit: count
+    decimals: 0
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: length_total
+    title: Distance so far
+    type: number
+    unit: metre
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: time_total
+    title: Time so far
+    type: number
+    unit: second
+    decimals: 0
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: volume_total
+    title: Volume so far
+    type: number
+    unit: litre
+    decimals: 1
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: energy_total
+    title: Energy so far
+    type: number
+    unit: watt_hour
+    decimals: 0
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: text
+    title: Text
+    type: text
+    changes: on-change
+    optional: true

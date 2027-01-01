@@ -1,0 +1,33 @@
+id: timer
+title: Timer
+description: Counts down from a duration and says when it has finished.
+status: stable
+values:
+  - id: state
+    title: Timer
+    type: enum
+    options: [idle, running, paused]
+    changes: on-change
+  - id: ends_at
+    title: Ends at
+    type: instant
+    changes: on-change
+    optional: true
+  - id: remaining
+    title: Left when paused
+    type: duration
+    changes: on-change
+    optional: true
+commands:
+  - id: start
+    title: Start
+    args:
+      - {id: duration, type: duration, required: false, max: P7D}
+  - id: pause
+    title: Pause
+  - id: cancel
+    title: Cancel
+events:
+  - id: finished
+    title: Finished
+suggests_kinds: [helper]

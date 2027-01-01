@@ -1,0 +1,26 @@
+id: network_link
+title: Network connection
+description: >
+  How a device is connected to the home network: by cable, Wi-Fi, USB or a
+  mobile network, how fast the link is, and the address it has there.
+status: stable
+values:
+  - id: medium
+    title: Connected by
+    type: enum
+    options: [ethernet, wifi, usb, mobile, other]
+    changes: on-change
+  - id: speed
+    title: Link speed
+    type: number
+    unit: bit_per_second
+    min: 0
+    decimals: 0
+    optional: true
+    changes: on-change
+  - id: address
+    title: Address
+    type: text
+    optional: true
+    changes: on-change
+category: diagnostic

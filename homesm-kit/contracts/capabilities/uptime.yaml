@@ -1,0 +1,12 @@
+id: uptime
+title: Running time
+description: >
+  When a machine or a program last started. How long it has been running is
+  the time since then; the value itself changes only when it starts again.
+status: stable
+values:
+  - id: since
+    title: Running since
+    type: instant
+    changes: on-change
+suggests_kinds: [computer]

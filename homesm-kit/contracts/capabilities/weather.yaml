@@ -1,0 +1,109 @@
+id: weather
+title: Weather
+description: >
+  The weather at a place as a weather service gives it: now, or forecast for
+  an hour or a day. A device has a part for now, one for each hour ahead and
+  one for each day ahead. Now reports the conditions at the start of the
+  current hour and the precipitation expected until the next. An hour reports
+  when it starts, its conditions and its precipitation; a day reports when it
+  starts (midnight), its highest and lowest temperature, its precipitation and
+  its strongest wind. A part says which values it has.
+status: stable
+values:
+  - id: condition
+    title: Weather
+    type: enum
+    options: [clear, mostly_clear, partly_cloudy, cloudy, fog, light_rain, rain, heavy_rain, sleet, light_snow, snow, heavy_snow, thunderstorm]
+    changes: periodic
+  - id: starts
+    title: Starts
+    type: instant
+    changes: periodic
+    optional: true
+  - id: temperature
+    title: Temperature
+    type: number
+    unit: celsius
+    min: -90
+    max: 70
+    decimals: 1
+    changes: periodic
+    optional: true
+  - id: temperature_max
+    title: Highest temperature
+    type: number
+    unit: celsius
+    min: -90
+    max: 70
+    decimals: 1
+    changes: periodic
+    optional: true
+  - id: temperature_min
+    title: Lowest temperature
+    type: number
+    unit: celsius
+    min: -90
+    max: 70
+    decimals: 1
+    changes: periodic
+    optional: true
+  - id: humidity
+    title: Humidity
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: wind_speed
+    title: Wind speed
+    type: number
+    unit: metre_per_second
+    min: 0
+    max: 150
+    decimals: 1
+    changes: periodic
+    optional: true
+  - id: wind_direction
+    title: Wind from
+    type: number
+    unit: degree
+    min: 0
+    max: 360
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: pressure
+    title: Air pressure
+    type: number
+    unit: hectopascal
+    min: 850
+    max: 1100
+    decimals: 1
+    changes: periodic
+    optional: true
+  - id: precipitation
+    title: Precipitation
+    type: number
+    unit: millimetre
+    min: 0
+    max: 1000
+    decimals: 1
+    changes: periodic
+    optional: true
+  - id: cloud_cover
+    title: Cloud cover
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: daylight
+    title: Daylight
+    type: boolean
+    changes: periodic
+    optional: true
+suggests_kinds: [weather]

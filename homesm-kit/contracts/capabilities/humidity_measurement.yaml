@@ -1,0 +1,16 @@
+id: humidity_measurement
+title: Humidity
+description: The relative humidity of the air.
+status: stable
+matter: {cluster: 0x0405, name: Relative Humidity Measurement}
+values:
+  - id: humidity
+    title: Relative humidity
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 1
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [climate_sensor]

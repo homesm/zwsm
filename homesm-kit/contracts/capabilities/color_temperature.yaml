@@ -1,0 +1,22 @@
+id: color_temperature
+title: White colour temperature
+description: The colour of white light, from warm to cool, in kelvin.
+status: stable
+matter: {cluster: 0x0300, name: Color Control, feature: ColorTemperature, note: "Matter stores mireds; the module converts to kelvin."}
+values:
+  - id: kelvin
+    title: Colour temperature
+    type: number
+    unit: kelvin
+    min: 1000
+    max: 10000
+    step: 1
+    changes: on-change
+    limits_from_device: true
+commands:
+  - id: set_color_temperature
+    title: Set the colour temperature
+    args:
+      - {id: kelvin, type: number, unit: kelvin, min: 1000, max: 10000, required: true}
+      - {id: transition, type: duration, required: false, max: PT10M}
+suggests_kinds: [light]

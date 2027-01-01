@@ -1,0 +1,28 @@
+id: web_request
+title: Web requests
+description: >
+  A web service a rule sends requests to, set up with its address and a
+  secret header that stay in the module: the step web_request sends a
+  method, the address after the service's own, plain headers and a body,
+  and the answer's body comes back as the command's result. last_status is
+  the status the service answered last.
+status: stable
+values:
+  - id: last_status
+    title: Last answer
+    type: integer
+    unit: count
+    changes: on-change
+commands:
+  - id: request
+    title: Send a request
+    args:
+      - {id: method, type: enum, options: [get, post, put, patch, delete], required: true}
+      - {id: path, type: text, required: false, max: 1000}
+      - {id: body, type: text, required: false, max: 8000}
+      - {id: content_type, type: text, required: false, max: 100}
+      - {id: headers, type: text, required: false, max: 4000}
+    result:
+      - {id: status, type: integer}
+      - {id: body, type: text}
+suggests_kinds: [web_service]

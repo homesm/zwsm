@@ -1,0 +1,61 @@
+/* Layout and controls; colours and sizes come from tokens.css. */
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:var(--font-size)/1.45 var(--font)}
+a{color:var(--accent-text);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:1.5em;margin:0 0 16px;color:var(--text-strong)}
+h3{margin:0 0 10px;font-size:1.05em;color:var(--text-strong)}
+.shell{display:flex;min-height:100vh}
+.side{width:230px;flex:none;background:var(--bg-sidebar);border-right:var(--border-width) solid var(--border);display:flex;flex-direction:column;padding:16px 0}
+.brand{font-weight:700;font-size:1.3em;padding:0 18px 16px;color:var(--text-strong)}
+.brand small{display:block;font-weight:400;font-size:.62em;color:var(--text-muted)}
+.picker{padding:0 14px 12px}.picker select{width:100%;margin:0}
+.side nav a{display:block;padding:var(--nav-padding);color:var(--text-secondary);border-left:3px solid transparent}
+.side nav a.active{background:var(--selected);color:var(--text-strong);border-left-color:var(--accent)}
+.side nav a:hover{background:var(--row-hover);text-decoration:none}
+.status{margin-top:auto;padding:14px 18px;font-size:.9em;color:var(--text-secondary)}
+.work{flex:1;padding:var(--workspace-padding);min-width:0}
+.muted{color:var(--text-muted)}
+.nowrap{white-space:nowrap}
+.wrap{white-space:normal;max-width:24em}
+.status .link{display:block;padding:6px 0 0}
+.small{font-size:.85em}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.error{color:var(--error)}
+.note{margin-left:10px;color:var(--text-secondary);font-size:.9em}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--status-wait)}
+.dot.ok{background:var(--status-ok)}
+.dot.bad{background:var(--danger)}
+.card{background:var(--surface);border:var(--border-width) solid var(--border);border-radius:var(--radius-lg);padding:var(--panel-padding);margin:0 0 16px}
+.card.attention{border-color:var(--border-accent);background:var(--notice-bg)}
+table{border-collapse:collapse;width:100%}
+table.list th{text-align:left;color:var(--text-muted);font-weight:500;padding:8px 10px;border-bottom:var(--border-width) solid var(--border)}
+table.list td{padding:9px 10px;border-bottom:var(--border-width) solid var(--border)}
+tr.clickable{cursor:pointer}
+tr.clickable:hover{background:var(--row-hover)}
+table.values td{padding:7px 8px;border-bottom:var(--border-width) solid var(--border);vertical-align:middle}
+table.values td.label{color:var(--text-secondary);width:34%}
+table.values td.value{font-weight:600;color:var(--text-strong)}
+button{font:inherit;padding:var(--control-padding);border-radius:var(--radius);border:var(--border-width) solid var(--border-strong);background:var(--control);color:var(--text);cursor:pointer;margin:2px 4px 2px 0}
+button:hover:not(:disabled){background:var(--control-hover)}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+button.primary:hover:not(:disabled){background:var(--primary-hover)}
+button.danger{background:var(--danger);color:var(--on-danger);border-color:var(--danger)}
+button.link{background:none;border:none;color:var(--accent-text);padding:2px 4px}
+input,select{font:inherit;padding:7px 10px;border-radius:var(--radius);border:var(--border-width) solid var(--border-strong);background:var(--field);color:var(--text);margin:2px 6px 2px 0}
+input.narrow{width:9em}
+input.wide{width:min(560px,100%)}
+input.pin{width:5.5em;letter-spacing:.15em;font-weight:700}
+label{display:block;margin:6px 0}
+label.check,label.radio{display:flex;gap:8px;align-items:baseline}
+.editor{display:inline-flex;align-items:center;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px;color:var(--text-secondary)}
+.actions{margin:0 0 16px}
+.tabs{display:flex;gap:4px;border-bottom:var(--border-width) solid var(--border);margin:0 0 16px}
+.tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;margin:0}
+.tabs button.active{border-bottom-color:var(--accent);color:var(--text-strong)}
+.back{display:inline-block;margin-bottom:8px}
+.badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:var(--badge-bg);font-size:.8em}
+.chip{display:inline-flex;align-items:center;margin:2px 6px 2px 0;padding:2px 4px 2px 9px;border-radius:12px;background:var(--badge-bg)}
+@media (max-width:760px){.shell{flex-direction:column}.side{width:auto}.work{padding:16px}table.list{font-size:.9em}}

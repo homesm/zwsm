@@ -1,0 +1,21 @@
+# Checks every pull request and every push to main with this repository's own
+# check, tools/check.sh, in the builder image of homesm-kit/. The steps are the
+# organisation's shared check: https://github.com/homesm/.github/blob/main/docs/workflows.md
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: homesm/.github/.github/workflows/check.yml@main
+    with:
+      command: |
+        sh homesm-kit/packaging/build-image.sh
+        CARGO_BUILD_JOBS="$(nproc)" sh tools/cargo.sh sh tools/check.sh
+      timeout-minutes: 120

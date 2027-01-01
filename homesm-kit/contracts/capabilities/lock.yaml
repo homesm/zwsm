@@ -1,0 +1,17 @@
+id: lock
+title: Lock
+description: A lock that can be locked and unlocked, such as a door lock.
+status: stable
+matter: {cluster: 0x0101, name: Door Lock}
+values:
+  - id: state
+    title: Lock
+    type: enum
+    options: [locked, unlocked, jammed]
+    changes: on-change
+commands:
+  - id: lock
+    title: Lock
+  - id: unlock
+    title: Unlock
+suggests_kinds: [lock]

@@ -1,0 +1,33 @@
+id: command_line
+title: Command
+description: >
+  A program on the machine HomeSM runs on, that the commands module runs
+  for rules and people with the right: run starts it, with a rule's input
+  put into an argument where the command says; its result is the exit code
+  and the first 1,000 characters of what it printed. exit_code and output
+  (its first 255 characters) are the last run's. A sensor read from a
+  command has it too, and run reads it now.
+status: stable
+values:
+  - id: exit_code
+    title: Exit code
+    type: integer
+    unit: count
+    changes: on-change
+  - id: output
+    title: Output
+    type: text
+    changes: on-change
+commands:
+  - id: run
+    title: Run
+    feature: run
+    args:
+      - {id: input, type: text, required: false, max: 1000}
+    result:
+      - {id: exit_code, type: integer}
+      - {id: output, type: text}
+features:
+  - id: run
+    title: Runs on request
+suggests_kinds: [command]

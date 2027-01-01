@@ -1,0 +1,20 @@
+[package]
+name = "homesm-tls"
+description = "HomeSM: the rules of every TLS connection, by the kind of link: the provider, the protocol versions, the key exchange and the cipher suites"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# rustls on its aws-lc-rs provider, the only one with the hybrid key exchange
+# (docs/development/dependencies.md).
+rustls.workspace = true
+
+[dev-dependencies]
+# The tests' certificates.
+rcgen.workspace = true
+
+[lints]
+workspace = true

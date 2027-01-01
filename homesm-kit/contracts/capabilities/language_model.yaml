@@ -1,0 +1,62 @@
+id: language_model
+title: AI model
+description: >
+  An AI model that answers a question in words, reached through a service:
+  Anthropic's Claude or Google's Gemini with the person's own API key. `ask` sends `prompt`, at
+  most 4,000 characters, and nothing else from the home; `max_words` asks
+  for an answer of at most that many words. `tools` names MCP servers
+  (devices with `mcp_tools`, by their ids, separated by commas, at most 4)
+  whose tools the model may call before it answers: what it writes into a
+  call goes to that server, and what the tool gives goes to the model. The
+  core lets only those who may control each server name it, and gives the
+  module its own ids for them. It ends confirmed with the
+  answer as its result `answer` (at most 1,000 characters, for the rule that
+  asked), failed with the reason otherwise; it is never sent again by
+  itself, as each question costs. The answer is also the value `answer`,
+  with the command's cause. `model` names the model that answers. The
+  service bills each question by its length in tokens, so the part says
+  what was used today, from midnight on the machine's clock:
+  `requests_today` the questions sent, `daily_limit` the most it sends in a
+  day, `input_tokens_today` and `output_tokens_today` the tokens the
+  service counted. A question beyond the day's limit, or beyond a few a
+  minute, fails at once without being sent.
+status: stable
+values:
+  - id: answer
+    title: Last answer
+    type: text
+    changes: on-change
+  - id: model
+    title: Model
+    type: text
+    changes: on-change
+  - id: requests_today
+    title: Questions today
+    type: integer
+    unit: count
+    changes: on-change
+  - id: daily_limit
+    title: Questions a day at most
+    type: integer
+    unit: count
+    changes: on-change
+  - id: input_tokens_today
+    title: Tokens asked today
+    type: integer
+    unit: count
+    changes: on-change
+  - id: output_tokens_today
+    title: Tokens answered today
+    type: integer
+    unit: count
+    changes: on-change
+commands:
+  - id: ask
+    title: Ask
+    args:
+      - {id: prompt, type: text, required: true, max: 4000}
+      - {id: max_words, type: integer, required: false, unit: count, min: 1, max: 300}
+      - {id: tools, type: text, required: false, max: 400}
+    result:
+      - {id: answer, type: text}
+suggests_kinds: [ai_model]

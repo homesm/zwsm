@@ -1,0 +1,30 @@
+id: speech
+title: Speech
+description: >
+  A voice that turns text into speech, such as a text-to-speech service on
+  the internet. voice is the voice it speaks in unless a command names
+  another; a part lists the voices it has as the options of its limit
+  voice, named as the service names them. speak makes a spoken clip of
+  text (at most 1,000 characters), in the voice given or the part's own:
+  its result clip is the address of the clip as MP3 on this machine
+  (http://127.0.0.1:<port>/s/<token>.mp3), which its module serves for at
+  least 10 minutes to programs on the same machine, and duration how long
+  it plays. The core plays a clip on the home's speakers through an
+  address of its own on the home network (rules.md, "Say on a speaker").
+status: stable
+values:
+  - id: voice
+    title: Voice
+    type: enum
+    options_from_device: true
+    changes: on-change
+commands:
+  - id: speak
+    title: Speak a text
+    args:
+      - {id: text, type: text, max: 1000, required: true}
+      - {id: voice, type: enum, required: false}
+    result:
+      - {id: clip, type: text}
+      - {id: duration, type: number, unit: second, min: 0}
+suggests_kinds: [voice]

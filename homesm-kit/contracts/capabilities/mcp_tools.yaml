@@ -1,0 +1,21 @@
+id: mcp_tools
+title: MCP tools
+description: >
+  The tools an MCP server of the person's own offers over the Model Context
+  Protocol (HTTP), which an AI model may call when it is asked a question
+  that names the server (`language_model`'s `ask`, argument `tools`).
+  tools counts them; names lists their names, separated by commas, the first
+  255 characters. They are listed when the server is added, when the module
+  starts and with each question that uses it.
+status: stable
+values:
+  - id: tools
+    title: Tools
+    type: integer
+    unit: count
+    changes: on-change
+  - id: names
+    title: Tool names
+    type: text
+    changes: on-change
+suggests_kinds: [mcp_server]

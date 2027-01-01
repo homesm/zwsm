@@ -1,0 +1,16 @@
+id: tvoc_measurement
+title: Volatile organic compounds
+description: The concentration of volatile organic compounds in the air.
+status: stable
+matter: {cluster: 0x042E, name: Total Volatile Organic Compounds Concentration Measurement}
+values:
+  - id: tvoc
+    title: Volatile organic compounds
+    type: number
+    unit: ppm
+    min: 0
+    max: 60
+    decimals: 3
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [air_quality_sensor]

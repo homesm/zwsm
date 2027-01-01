@@ -1,0 +1,53 @@
+id: energy_storage
+title: Energy storage
+description: >
+  A home battery's store of energy: how full it is, how much it holds when
+  full (its usable capacity, where the device tells), whether it is charging,
+  discharging or idle, full, empty or at fault, the level it keeps back for a
+  power cut, and its maker's mode as the device names it ("Self-consumption",
+  "Backup"). What charged it and what it discharged are the part's
+  `energy_meter` (`imported`, `exported`), and its power the part's
+  `power_measurement` (positive while it charges). A battery that keeps a
+  device running (a sensor's, a remote's, a UPS's) is that device's
+  `battery`, never this.
+status: stable
+matter: {cluster: 0x002F, name: Power Source, feature: Rechargeable, device_type: 0x0018, note: "The Battery Storage device type's Power Source: BatPercentRemaining, in half percents, is level; BatChargeState's IsCharging and IsAtFullCharge are charging and full. Its charge and discharge are Electrical Energy Measurement's (energy_meter)."}
+values:
+  - id: level
+    title: Charge
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: capacity
+    title: Usable capacity
+    type: number
+    unit: watt_hour
+    min: 0
+    max: 10000000
+    decimals: 0
+    changes: on-change
+    optional: true
+  - id: state
+    title: State
+    type: enum
+    options: [charging, discharging, idle, full, empty, fault]
+    changes: on-change
+  - id: reserve
+    title: Kept for a power cut
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: on-change
+    optional: true
+  - id: mode
+    title: Mode
+    type: text
+    changes: on-change
+    optional: true
+suggests_kinds: [home_battery]

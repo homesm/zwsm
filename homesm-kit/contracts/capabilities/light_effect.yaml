@@ -1,0 +1,29 @@
+id: light_effect
+title: Light effect
+description: >
+  A moving or patterned effect that the light itself runs, such as a
+  rainbow or a candle flicker. The device lists the effects it has.
+status: stable
+values:
+  - id: effect
+    title: Effect
+    type: enum
+    options_from_device: true
+    changes: on-change
+  - id: speed
+    title: Effect speed
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    optional: true
+    changes: on-change
+commands:
+  - id: set_effect
+    title: Start an effect
+    args:
+      - {id: effect, type: enum, required: true}
+      - {id: speed, type: number, unit: percent, min: 0, max: 100, required: false}
+  - id: stop_effect
+    title: Stop the effect
+suggests_kinds: [light]

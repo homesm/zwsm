@@ -1,0 +1,20 @@
+id: choice
+title: Choice
+description: >
+  One of a list of named options, such as a home's mode (at home, away,
+  night, holiday) or a fan's preset. The device or helper lists its
+  options.
+status: stable
+matter: {cluster: 0x0050, name: Mode Select}
+values:
+  - id: option
+    title: Option
+    type: enum
+    options_from_device: true
+    changes: on-change
+commands:
+  - id: choose
+    title: Choose an option
+    args:
+      - {id: option, type: enum, required: true}
+suggests_kinds: [helper]

@@ -1,0 +1,17 @@
+id: color
+title: Colour
+description: The colour of a coloured light.
+status: stable
+matter: {cluster: 0x0300, name: Color Control, feature: "XY or HueSaturation"}
+values:
+  - id: color
+    title: Colour
+    type: color
+    changes: on-change
+commands:
+  - id: set_color
+    title: Set the colour
+    args:
+      - {id: color, type: color, required: true}
+      - {id: transition, type: duration, required: false, max: PT10M}
+suggests_kinds: [light]

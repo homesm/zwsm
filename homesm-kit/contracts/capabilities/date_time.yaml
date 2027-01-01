@@ -1,0 +1,33 @@
+id: date_time
+title: Date and time
+description: >
+  A date, a time of day, or both, of the home's own, that people and rules
+  set and read and that rules can start at: an alarm time, the first day
+  of a holiday. A part has one of the three values and is set with the
+  argument of the same name. A date is the start of that day in the
+  home's time zone.
+status: stable
+values:
+  - id: date
+    title: Date
+    type: instant
+    changes: on-change
+    optional: true
+  - id: time
+    title: Time
+    type: time_of_day
+    changes: on-change
+    optional: true
+  - id: at
+    title: Date and time
+    type: instant
+    changes: on-change
+    optional: true
+commands:
+  - id: set
+    title: Set
+    args:
+      - {id: date, type: instant, required: false}
+      - {id: time, type: time_of_day, required: false}
+      - {id: at, type: instant, required: false}
+suggests_kinds: [helper]

@@ -1,0 +1,13 @@
+id: figure
+title: Worked-out number
+description: >
+  A plain number, with no unit, that HomeSM works out by itself from other
+  values: how many windows are open, a score.
+status: stable
+values:
+  - id: value
+    title: Value
+    type: number
+    unit: count
+    changes: on-change
+suggests_kinds: [helper]

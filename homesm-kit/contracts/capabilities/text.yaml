@@ -1,0 +1,20 @@
+id: text
+title: Text
+description: >
+  A short text that people and rules set and read: a note for the family,
+  what is for dinner. It is the home's own helper's, or one a device or a
+  program offers. The part's limit `max` on the
+  value is the longest text in characters; at most 255.
+status: stable
+values:
+  - id: text
+    title: Text
+    type: text
+    limits_from_device: true
+    changes: on-change
+commands:
+  - id: set_text
+    title: Set the text
+    args:
+      - {id: text, type: text, required: true}
+suggests_kinds: [helper]
