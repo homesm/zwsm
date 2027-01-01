@@ -1,0 +1,49 @@
+id: ups
+title: Uninterruptible power supply
+description: >
+  A battery that keeps machines running through a power cut (a UPS): whether
+  it runs on mains power or on its battery, how long its battery lasts at
+  the present load, and how much of what it can give is used. on_battery
+  happens when the power fails and the UPS takes over, on_mains when the
+  power is back, battery_low when the battery is about to run out and the
+  machines on it should shut down. The battery's charge is the battery
+  capability of the same part, the power it gives power_measurement.
+status: stable
+values:
+  - id: state
+    title: Running on
+    type: enum
+    options: [on_mains, on_battery, low_battery, bypass, off]
+    changes: on-change
+  - id: runtime
+    title: Battery lasts
+    type: number
+    unit: second
+    min: 0
+    decimals: 0
+    changes: periodic
+    optional: true
+    statistics: measurement
+  - id: load
+    title: Load
+    type: number
+    unit: percent
+    min: 0
+    max: 200
+    decimals: 0
+    changes: periodic
+    optional: true
+    statistics: measurement
+  - id: replace_battery
+    title: Battery needs replacing
+    type: boolean
+    changes: on-change
+    optional: true
+events:
+  - id: on_battery
+    title: Power failed, on battery
+  - id: on_mains
+    title: Power back
+  - id: battery_low
+    title: Battery almost empty
+suggests_kinds: [ups]

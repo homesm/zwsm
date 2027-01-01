@@ -1,0 +1,53 @@
+id: electricity_price
+title: Electricity price
+description: >
+  What a kilowatt-hour of electricity from the grid costs the home, in the
+  part's currency (`currency`, EUR when the part has none): the day-ahead
+  market's price with the home's own surcharge (network fees, taxes) and
+  VAT, as the person gave them, converted from euros where the bill is in
+  another currency. A device has a part for now and one for each hour
+  ahead (hour_1, hour_2, …). Now follows the market's quarter hours where
+  the zone trades them: its price moves at each quarter hour to that
+  quarter's, and `starts` is the quarter's start; a zone that still trades
+  hours gives the hour's price for each of its quarters. Each hour ahead is
+  the mean of its hour's quarters and says when its hour starts. An hour
+  whose price is not published yet, or cannot be converted yet, has no
+  value. A price converted from euros says the rate it was converted at
+  (`exchange_rate`: what 1 EUR was in `currency`) and, for the European
+  Central Bank's reference rate, the day of that rate (`exchange_rate_day`);
+  a rate the person typed has no day.
+status: stable
+values:
+  - id: price
+    title: Price
+    type: number
+    unit: money_per_kilowatt_hour
+    min: -100000
+    max: 100000
+    decimals: 4
+    changes: periodic
+    statistics: measurement
+  - id: starts
+    title: Starts
+    type: instant
+    changes: periodic
+    optional: true
+  - id: currency
+    title: Currency
+    type: text
+    changes: on-change
+    optional: true
+  - id: exchange_rate
+    title: Exchange rate
+    type: number
+    unit: count
+    min: 0
+    decimals: 6
+    changes: on-change
+    optional: true
+  - id: exchange_rate_day
+    title: Day of the exchange rate
+    type: text
+    changes: on-change
+    optional: true
+suggests_kinds: [power_grid]

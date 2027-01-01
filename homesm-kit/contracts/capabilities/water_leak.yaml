@@ -1,0 +1,11 @@
+id: water_leak
+title: Water leak
+description: Whether water is detected.
+status: stable
+matter: {cluster: 0x0045, name: Boolean State, device_type: 0x0043}
+values:
+  - id: leak
+    title: Water detected
+    type: boolean
+    changes: on-change
+suggests_kinds: [leak_sensor]

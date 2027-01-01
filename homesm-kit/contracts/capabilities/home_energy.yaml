@@ -1,0 +1,185 @@
+id: home_energy
+title: The home's energy
+description: >
+  The figures of a home's electricity as a whole, each a value rules, tiles
+  and history read: what the home used and what that cost today and this
+  month, how today compares with a usual day, what the home draws all the
+  time, whether its meters are heard, the price now and how many of its
+  ready-made energy alerts are active. Only the core's Energy device of each
+  home has it (module `energy`), worked out from what `GET /energy` counts
+  for the home as a whole, measured and estimated together: the meter of
+  the whole home's figures when the home has one. Costs are the energy's,
+  without the standing charges, in the home's currency (`currency`).
+  Later figures of the home join it as optional values, each absent where
+  the home has no such thing: how long the home's water has run
+  (water_continuous_minutes); the capacity fee's peak, the running hour's
+  projection and its threshold (capacity_peak, capacity_projected,
+  capacity_threshold); the most loaded phase against the main fuse
+  (phase_load); solar against its forecast (solar_vs_forecast); the budget
+  left and where the period leads (budget_left, budget_projected); power
+  per stream and the surplus to come.
+status: stable
+values:
+  - id: energy_today
+    title: Energy today
+    type: number
+    unit: watt_hour
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: energy_month
+    title: Energy this month
+    type: number
+    unit: watt_hour
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: cost_today
+    title: Cost today
+    type: number
+    unit: money
+    min: -1000000
+    max: 1000000
+    decimals: 2
+    changes: periodic
+    statistics: measurement
+  - id: cost_month
+    title: Cost this month
+    type: number
+    unit: money
+    min: -1000000
+    max: 1000000
+    decimals: 2
+    changes: periodic
+    statistics: measurement
+  - id: currency
+    title: Currency
+    type: text
+    changes: on-change
+  - id: above_usual
+    title: Above usual
+    type: number
+    unit: percent
+    min: -100
+    max: 100000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: always_on
+    title: Always on
+    type: number
+    unit: watt
+    min: 0
+    max: 1000000
+    decimals: 0
+    changes: on-change
+    statistics: measurement
+  - id: always_on_estimated
+    title: Always on estimated
+    type: boolean
+    changes: on-change
+  - id: meters_silent
+    title: Meters not heard
+    type: integer
+    unit: count
+    min: 0
+    max: 1000
+    changes: on-change
+    statistics: measurement
+  - id: price_now
+    title: Price now
+    type: number
+    unit: money_per_kilowatt_hour
+    min: -100000
+    max: 100000
+    decimals: 4
+    changes: periodic
+    statistics: measurement
+  - id: active_alerts
+    title: Active energy alerts
+    type: integer
+    unit: count
+    min: 0
+    max: 1000
+    changes: on-change
+  - id: water_continuous_minutes
+    title: Water running
+    type: integer
+    unit: minute
+    min: 0
+    max: 1000000
+    changes: on-change
+    statistics: measurement
+  - id: capacity_peak
+    title: Capacity peak
+    type: number
+    unit: kilowatt
+    min: 0
+    max: 100000
+    decimals: 3
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: capacity_projected
+    title: Capacity this hour, projected
+    type: number
+    unit: kilowatt
+    min: 0
+    max: 100000
+    decimals: 3
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: capacity_threshold
+    title: Capacity threshold
+    type: number
+    unit: kilowatt
+    min: 0
+    max: 100000
+    decimals: 3
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: phase_load
+    title: Phase load
+    type: number
+    unit: percent
+    min: 0
+    max: 100000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: solar_vs_forecast
+    title: Solar against forecast
+    type: number
+    unit: percent
+    min: 0
+    max: 100000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: budget_left
+    title: Budget left
+    type: number
+    unit: money
+    min: -1000000
+    max: 1000000
+    decimals: 2
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: budget_projected
+    title: Budget projected
+    type: number
+    unit: money
+    min: -1000000
+    max: 1000000
+    decimals: 2
+    changes: periodic
+    statistics: measurement
+    optional: true
+suggests_kinds: [home_energy]

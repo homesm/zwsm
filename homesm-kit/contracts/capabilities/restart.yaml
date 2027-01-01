@@ -1,0 +1,13 @@
+id: restart
+title: Restart
+description: >
+  Starts a device, or one of its parts (a radio in it, a program on it),
+  again. What it does stops while it starts: a Zigbee network while its
+  radio starts again, everything on a hub while the hub starts again. The
+  outcome is confirmed once the device shows that it started again, where
+  it can tell.
+status: stable
+commands:
+  - id: restart
+    title: Restart
+category: config

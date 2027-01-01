@@ -1,0 +1,16 @@
+id: pm10_measurement
+title: Particles (PM10)
+description: The mass of particles smaller than 10 µm in a cubic metre of air.
+status: stable
+matter: {cluster: 0x042D, name: PM10 Concentration Measurement}
+values:
+  - id: pm10
+    title: Particles
+    type: number
+    unit: microgram_per_cubic_metre
+    min: 0
+    max: 1000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [air_quality_sensor, air_purifier]

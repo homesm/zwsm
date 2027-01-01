@@ -1,0 +1,29 @@
+id: program
+title: Program
+description: >
+  A program that runs on a machine, such as an app or a service on a hub:
+  whether it runs, and its version. A part with the feature control can be
+  started and stopped; one without it is only watched.
+status: stable
+values:
+  - id: state
+    title: State
+    type: enum
+    options: [running, starting, stopping, stopped, failed]
+    changes: on-change
+  - id: version
+    title: Version
+    type: text
+    optional: true
+    changes: on-change
+commands:
+  - id: start
+    title: Start
+    feature: control
+  - id: stop
+    title: Stop
+    feature: control
+features:
+  - id: control
+    title: Can be started and stopped
+category: diagnostic

@@ -1,0 +1,18 @@
+id: onoff
+title: On and off
+description: Switches something on or off.
+status: stable
+matter: {cluster: 0x0006, name: On/Off}
+values:
+  - id: on
+    title: On
+    type: boolean
+    changes: on-change
+commands:
+  - id: turn_on
+    title: Turn on
+  - id: turn_off
+    title: Turn off
+  - id: toggle
+    title: Toggle
+suggests_kinds: [light, plug, switch]

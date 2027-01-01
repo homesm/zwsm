@@ -1,0 +1,43 @@
+id: location
+title: Where it is
+description: >
+  Where something is on the map, as a tracker, a lawn mower, a bike or
+  the phone app of a person says: latitude and longitude in degrees, and
+  how accurate that is, in metres, where the source says. The core works
+  out from it which of the home's zones the part is in (home, work,
+  school), for presence and rules, and a map shows it to those who may see
+  the device. latitude, longitude and accuracy are live: they reach screens
+  at most 5 times a second, the latest of each, and are never kept: not in
+  history, the activity log, the stored last values or a backup, and no
+  rule uses them. A place that cannot be had is no value, not the last one.
+status: stable
+values:
+  - id: latitude
+    title: Latitude
+    type: number
+    unit: degree
+    min: -90
+    max: 90
+    decimals: 6
+    changes: on-change
+    live: true
+  - id: longitude
+    title: Longitude
+    type: number
+    unit: degree
+    min: -180
+    max: 180
+    decimals: 6
+    changes: on-change
+    live: true
+  - id: accuracy
+    title: Accuracy
+    type: number
+    unit: metre
+    min: 0
+    max: 100000
+    decimals: 0
+    optional: true
+    changes: on-change
+    live: true
+suggests_kinds: [tracker]

@@ -1,0 +1,33 @@
+id: network_radio
+title: Network radio
+description: >
+  A radio chip of a gateway or a hub that a Zigbee, Thread or Z-Wave network
+  runs through: what its firmware makes it, whether a program uses it now,
+  which one, and where a program reaches it. The radio's own firmware
+  decides its role; changing the role takes other firmware. crashed says
+  that the radio stopped by a fault and left a record of it for its maker.
+status: stable
+values:
+  - id: role
+    title: Runs as
+    type: enum
+    options: [zigbee_coordinator, zigbee_router, zigbee_hub, thread_radio, thread_border_router, zwave_controller, other]
+    changes: on-change
+  - id: in_use
+    title: In use
+    type: boolean
+    optional: true
+    changes: on-change
+  - id: used_by
+    title: Used by
+    type: text
+    optional: true
+    changes: on-change
+  - id: address
+    title: Reached at
+    type: text
+    optional: true
+    changes: on-change
+events:
+  - id: crashed
+    title: Stopped by a fault

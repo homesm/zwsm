@@ -1,0 +1,58 @@
+id: solar_forecast
+title: Solar forecast
+description: >
+  What a set of solar panels is expected to produce, from a forecast service.
+  A device has a part for now (the power expected at this time), for today
+  (the day's energy, what is still to come, and its highest power and when),
+  for tomorrow (its energy and its highest power and when), and for each
+  hour ahead (hour_1, hour_2, …: when it starts and the power expected in
+  it). A part says which values it has.
+status: stable
+values:
+  - id: power
+    title: Expected power
+    type: number
+    unit: watt
+    min: 0
+    max: 100000000
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: energy
+    title: Expected energy
+    type: number
+    unit: watt_hour
+    min: 0
+    max: 10000000000
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: energy_remaining
+    title: Still to come
+    type: number
+    unit: watt_hour
+    min: 0
+    max: 10000000000
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: peak_power
+    title: Highest power
+    type: number
+    unit: watt
+    min: 0
+    max: 100000000
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: starts
+    title: Starts
+    type: instant
+    changes: periodic
+    optional: true
+  - id: peak_at
+    title: Highest at
+    type: instant
+    changes: periodic
+    optional: true
+suggests_kinds: [solar_forecast]

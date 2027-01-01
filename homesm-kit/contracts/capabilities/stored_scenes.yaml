@@ -1,0 +1,21 @@
+id: stored_scenes
+title: Scenes stored in the device
+description: >
+  Settings the device itself keeps and can recall by number or name, such
+  as WLED presets. Not the same as HomeSM's own scenes, which span
+  devices.
+status: stable
+matter: {cluster: 0x0062, name: Scenes Management}
+values:
+  - id: current
+    title: Current scene
+    type: enum
+    options_from_device: true
+    optional: true
+    changes: on-change
+commands:
+  - id: recall
+    title: Recall a scene
+    args:
+      - {id: scene, type: enum, required: true}
+suggests_kinds: [light]

@@ -1,0 +1,16 @@
+id: temperature_measurement
+title: Temperature
+description: A measured temperature.
+status: stable
+matter: {cluster: 0x0402, name: Temperature Measurement, note: "Matter stores hundredths of a degree Celsius."}
+values:
+  - id: temperature
+    title: Temperature
+    type: number
+    unit: celsius
+    min: -273.15
+    max: 1000
+    decimals: 2
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [climate_sensor, thermostat]

@@ -1,0 +1,15 @@
+id: radio_button
+title: Radio remote button
+description: >
+  A button of a radio remote (433 or 315 MHz: a gate's, a garage door's, a
+  blind's, a ceiling fan's, a socket's) that a universal remote has
+  learned. Sending it does what pressing the button on the remote does. A
+  device controlled this way has one part per learned button. A radio
+  remote's signal gives no answer, so a sent command is never confirmed.
+status: stable
+commands:
+  - id: send
+    title: Send
+    args:
+      - {id: repeat, type: integer, required: false, unit: count, min: 1, max: 20}
+suggests_kinds: [gate, garage_door, blind, fan, light, plug]

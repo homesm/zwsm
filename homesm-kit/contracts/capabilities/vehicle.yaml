@@ -1,0 +1,166 @@
+id: vehicle
+title: Car
+description: >
+  A car, as its maker's service, an aggregator or a box in the car tells:
+  how full its battery or tank is, how far it goes on that, whether it is
+  charging and how fast, where it is, whether it is locked and its doors
+  and windows shut, and its climate. A part reports only what its source
+  gives; a value the source does not give is never reported. Commands
+  exist only where the maker allows them, each behind a feature: `lock`
+  for lock and unlock, `charging` for starting and stopping charging,
+  `charge_limit` for setting it, `climate` for climate on and off. A part
+  without the feature refuses the command (1002), so a source that only
+  reads offers none of them. Where the car is, latitude and longitude, is
+  live, as a tracker's place (`location`): kept in memory, the latest
+  only, never in history, the activity log, the stored last values or a
+  backup, and no rule uses it; the core works out from it which of the
+  home's zones the car is in. A command may take a while:
+  a sleeping car is woken first, and the outcome is `confirmed` only when
+  the car reports the state it leads to. Unlocking needs a person's
+  confirmation, as the kind `car` is protected.
+status: stable
+values:
+  - id: charge_level
+    title: Battery charge
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: fuel_level
+    title: Fuel
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: range
+    title: Range
+    type: number
+    unit: metre
+    min: 0
+    max: 3000000
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: charging
+    title: Charging
+    type: enum
+    options: [disconnected, plugged, charging, complete, stopped, error]
+    changes: on-change
+    optional: true
+  - id: charge_power
+    title: Charging power
+    type: number
+    unit: watt
+    min: 0
+    max: 1000000
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: charge_limit
+    title: Charge limit
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: on-change
+    optional: true
+  - id: charge_ends_at
+    title: Charged by
+    type: instant
+    changes: on-change
+    optional: true
+  - id: latitude
+    title: Latitude
+    type: number
+    unit: degree
+    min: -90
+    max: 90
+    decimals: 5
+    changes: periodic
+    optional: true
+    live: true
+  - id: longitude
+    title: Longitude
+    type: number
+    unit: degree
+    min: -180
+    max: 180
+    decimals: 5
+    changes: periodic
+    optional: true
+    live: true
+  - id: locked
+    title: Locked
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: doors_open
+    title: A door or the boot open
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: windows_open
+    title: A window open
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: climate
+    title: Climate on
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: inside_temperature
+    title: Inside
+    type: number
+    unit: celsius
+    min: -50
+    max: 80
+    decimals: 1
+    changes: periodic
+    optional: true
+  - id: odometer
+    title: Odometer
+    type: number
+    unit: metre
+    min: 0
+    max: 10000000000
+    decimals: 0
+    changes: periodic
+    optional: true
+commands:
+  - id: lock
+    title: Lock
+    feature: lock
+  - id: unlock
+    title: Unlock
+    feature: lock
+  - id: start_charging
+    title: Start charging
+    feature: charging
+  - id: stop_charging
+    title: Stop charging
+    feature: charging
+  - id: set_charge_limit
+    title: Set the charge limit
+    feature: charge_limit
+    args:
+      - {id: limit, type: number, unit: percent, min: 50, max: 100, required: true}
+  - id: climate_on
+    title: Climate on
+    feature: climate
+  - id: climate_off
+    title: Climate off
+    feature: climate
+features:
+  - {id: lock, title: Locks and unlocks from afar}
+  - {id: charging, title: Starts and stops charging}
+  - {id: charge_limit, title: Sets the charge limit}
+  - {id: climate, title: Turns its climate on and off}
+suggests_kinds: [car]

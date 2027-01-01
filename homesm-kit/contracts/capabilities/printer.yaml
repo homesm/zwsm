@@ -1,0 +1,28 @@
+id: printer
+title: Printer
+description: >
+  What a printer is doing: waiting for work, printing, or stopped, and in
+  plain words what needs attention (out of paper, a jam, a cover open, ink
+  or toner low). The words are the module's, made from what the printer
+  reports; nothing to report is an empty text. pages is how many pages it
+  has printed since it was made, where the printer tells.
+status: stable
+values:
+  - id: state
+    title: Printer
+    type: enum
+    options: [idle, printing, stopped]
+    changes: on-change
+  - id: reasons
+    title: Needs attention
+    type: text
+    changes: on-change
+  - id: pages
+    title: Pages printed
+    type: integer
+    unit: count
+    min: 0
+    changes: periodic
+    statistics: total
+    optional: true
+suggests_kinds: [printer]

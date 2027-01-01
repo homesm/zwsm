@@ -1,0 +1,17 @@
+id: network_clients
+title: Connected devices
+description: >
+  How many devices are connected through an access point, a network switch
+  or a router now: the phones and computers on an access point's Wi-Fi, the
+  machines on a switch's ports.
+status: stable
+values:
+  - id: count
+    title: Connected devices
+    type: integer
+    unit: count
+    min: 0
+    max: 10000
+    changes: on-change
+    statistics: measurement
+suggests_kinds: [access_point, network_switch, router]

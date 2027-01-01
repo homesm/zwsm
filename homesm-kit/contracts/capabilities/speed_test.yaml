@@ -1,0 +1,52 @@
+id: speed_test
+title: Internet speed
+description: >
+  How fast the home's connection to the internet is, measured against a
+  test server: data received and sent at the most the connection carried
+  during the test, and the time a small request took to come back (the
+  latency) with how much it varied (the jitter). A test receives and sends
+  some tens of megabytes; run starts one, and the values change when it
+  ends. running is true while one is under way.
+status: stable
+values:
+  - id: download
+    title: Download
+    type: number
+    unit: bit_per_second
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: upload
+    title: Upload
+    type: number
+    unit: bit_per_second
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: latency
+    title: Latency
+    type: number
+    unit: second
+    min: 0
+    decimals: 3
+    changes: periodic
+    statistics: measurement
+  - id: jitter
+    title: Jitter
+    type: number
+    unit: second
+    min: 0
+    decimals: 3
+    changes: periodic
+    optional: true
+  - id: running
+    title: Measuring
+    type: boolean
+    changes: on-change
+    optional: true
+commands:
+  - id: run
+    title: Measure now
+suggests_kinds: [speed_test]

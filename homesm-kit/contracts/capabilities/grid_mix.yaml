@@ -1,0 +1,32 @@
+id: grid_mix
+title: Grid mix
+description: >
+  How clean the grid's electricity is now: the share of it that is
+  fossil-free (`fossil_free`: renewables and nuclear) and the share that is
+  renewable (`renewable`: wind, solar, hydro, biomass and geothermal), each
+  in percent. A device has the shares its source gives and names that
+  source in its description. A share that is not known has no value; it is
+  never 0.
+status: stable
+values:
+  - id: fossil_free
+    title: Fossil-free share
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: renewable
+    title: Renewable share
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+    optional: true
+suggests_kinds: [power_grid]

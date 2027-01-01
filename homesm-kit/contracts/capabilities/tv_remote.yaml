@@ -1,0 +1,51 @@
+id: tv_remote
+title: TV remote
+description: >
+  The remote control of a television or a streaming box: its keys, the apps
+  it opens and the inputs it shows. Pressing a key does what pressing that
+  key on the device's own remote does, and the device gives no answer of
+  what followed. A part lists the keys it takes as the options of its limit
+  `key`, the apps it can open as those of `app`, and its inputs as those of
+  `input`; an app or an input is named as the device names it.
+status: stable
+matter: {cluster: 0x0509, name: Keypad Input, note: "Opening an app follows Application Launcher (0x050C), the inputs Media Input (0x0507)."}
+values:
+  - id: app
+    title: App in front
+    type: enum
+    options_from_device: true
+    changes: on-change
+    optional: true
+  - id: input
+    title: Input
+    type: enum
+    options_from_device: true
+    changes: on-change
+    optional: true
+commands:
+  - id: press
+    title: Press a key
+    args:
+      - id: key
+        type: enum
+        required: true
+        options: [up, down, left, right, ok, back, home, menu, info, guide, exit,
+                  channel_up, channel_down, previous_channel,
+                  digit_0, digit_1, digit_2, digit_3, digit_4, digit_5, digit_6, digit_7, digit_8, digit_9,
+                  play, pause, play_pause, stop, rewind, fast_forward, next, previous, record,
+                  volume_up, volume_down, mute, power, input,
+                  red, green, yellow, blue, subtitles]
+  - id: launch
+    title: Open an app
+    feature: apps
+    args:
+      - {id: app, type: enum, required: true}
+  - id: choose_input
+    title: Choose an input
+    feature: inputs
+    args:
+      - {id: input, type: enum, required: true}
+features:
+  - {id: apps, title: Opens apps (the command launch)}
+  - {id: inputs, title: Chooses inputs (the command choose_input)}
+suggests_kinds: [tv]

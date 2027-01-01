@@ -1,0 +1,15 @@
+id: storage_health
+title: Disk health
+description: >
+  How a disk, or a volume made of disks, fares as the machine that holds it
+  reports: healthy; attention when a disk reports errors that have not
+  stopped it yet; degraded when a volume lost a disk and works on without
+  its copy; repairing while it rebuilds; failed when it no longer works.
+status: stable
+values:
+  - id: state
+    title: Health
+    type: enum
+    options: [healthy, attention, degraded, repairing, failed]
+    changes: on-change
+suggests_kinds: [nas, computer]

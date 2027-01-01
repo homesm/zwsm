@@ -1,0 +1,53 @@
+id: message_topic
+title: Message topic
+description: >
+  A topic on a message broker that HomeSM listens to and may publish on,
+  such as an MQTT topic. Several topics may be listened to at once (MQTT's
+  + and #); `received` says which one a message came on. `text` is the last
+  message as text, at most 1,000 characters: a longer one is cut there and
+  ends with "…". `number` is that text as a number when it is one, written
+  as JSON writes numbers (21.5, -3, 1e3), and no value when it is not.
+  `received` is a message that arrived while HomeSM listened, with its text
+  and its topic: not one the broker kept for a new listener, and not one
+  HomeSM itself published. A module may report the values less often than
+  messages come, the latest one; `received` comes for each. A rule started
+  by `received` has its text as `trigger.item`. With the feature
+  `publish`, `publish` sends a
+  text to the part's topic; `retain` asks the broker to keep it for later
+  listeners, and left out the part's own setting decides. `dropped` counts
+  the messages that came faster than the part takes them, since it started.
+status: stable
+values:
+  - id: text
+    title: Last message
+    type: text
+    changes: on-change
+  - id: number
+    title: As a number
+    type: number
+    unit: count
+    optional: true
+    changes: on-change
+  - id: dropped
+    title: Messages dropped
+    type: integer
+    unit: count
+    min: 0
+    optional: true
+    changes: on-change
+commands:
+  - id: publish
+    title: Publish
+    feature: publish
+    args:
+      - {id: text, type: text, required: true, max: 1000}
+      - {id: retain, type: boolean, required: false}
+events:
+  - id: received
+    title: Message received
+    data:
+      - {id: text, type: text, max: 1000}
+      - {id: topic, type: text, max: 256}
+features:
+  - {id: publish, title: Publishes messages}
+suggests_kinds: [message_topic]

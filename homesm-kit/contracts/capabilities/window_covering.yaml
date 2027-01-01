@@ -1,0 +1,54 @@
+id: window_covering
+title: Blind, curtain or shutter
+description: >
+  Something that covers an opening and moves between closed and open: a
+  blind, a curtain, a shutter, a garage door, a gate. The position is how
+  far it is open.
+status: stable
+matter: {cluster: 0x0102, name: Window Covering, note: "Matter counts closed in hundredths of a percent (100.00 % = closed); the catalogue counts open in percent (100 % = open)."}
+values:
+  - id: position
+    title: Open
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    step: 1
+    changes: on-change
+    optional: true
+  - id: tilt
+    title: Slats tilted open
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    step: 1
+    changes: on-change
+    optional: true
+  - id: moving
+    title: Moving
+    type: enum
+    options: [opening, closing, stopped]
+    changes: on-change
+    optional: true
+commands:
+  - id: open
+    title: Open
+  - id: close
+    title: Close
+  - id: stop
+    title: Stop
+  - id: set_position
+    title: Move to a position
+    feature: position
+    args:
+      - {id: position, type: number, unit: percent, min: 0, max: 100, required: true}
+  - id: set_tilt
+    title: Tilt the slats
+    feature: tilt
+    args:
+      - {id: tilt, type: number, unit: percent, min: 0, max: 100, required: true}
+features:
+  - {id: position, title: Reports and moves to a position}
+  - {id: tilt, title: Has slats that tilt}
+suggests_kinds: [blind, curtain, shutter, garage_door, gate]

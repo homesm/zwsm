@@ -1,0 +1,20 @@
+id: push_button
+title: Button on the screen
+description: >
+  A button on the screen: the home's own helper's, or one a device or a
+  program offers. Pressed on a screen or by a rule, it sends the event
+  pressed, which rules start from, and remembers when.
+status: stable
+values:
+  - id: last_pressed
+    title: Last pressed
+    type: instant
+    changes: on-change
+    optional: true
+commands:
+  - id: press
+    title: Press
+events:
+  - id: pressed
+    title: Pressed
+suggests_kinds: [helper]

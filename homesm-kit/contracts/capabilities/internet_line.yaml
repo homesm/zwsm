@@ -1,0 +1,32 @@
+id: internet_line
+title: Internet line
+description: >
+  The line a router reaches the internet over (DSL, cable, fibre): whether
+  its link is up, and the speeds the line was agreed at with the provider
+  when it came up, received and sent. What flows through it is data_rate;
+  whether the router is connected to the internet through it is
+  internet_connection.
+status: stable
+values:
+  - id: state
+    title: Line
+    type: enum
+    options: [up, starting, down]
+    changes: on-change
+  - id: download_rate
+    title: Line speed, receiving
+    type: number
+    unit: bit_per_second
+    min: 0
+    decimals: 0
+    changes: on-change
+    optional: true
+  - id: upload_rate
+    title: Line speed, sending
+    type: number
+    unit: bit_per_second
+    min: 0
+    decimals: 0
+    changes: on-change
+    optional: true
+suggests_kinds: [router]

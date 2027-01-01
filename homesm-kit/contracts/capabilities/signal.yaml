@@ -1,0 +1,24 @@
+id: signal
+title: Signal
+description: How well the device is heard on its network.
+status: stable
+values:
+  - id: strength
+    title: Signal strength
+    type: number
+    unit: dbm
+    min: -150
+    max: 20
+    decimals: 0
+    optional: true
+    changes: periodic
+  - id: quality
+    title: Link quality
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    optional: true
+    changes: periodic
+category: diagnostic

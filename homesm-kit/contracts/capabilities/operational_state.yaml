@@ -1,0 +1,78 @@
+id: operational_state
+title: Appliance program
+description: >
+  What an appliance that runs programs is doing: a washing machine, a
+  dryer, a dishwasher, an oven, a coffee maker. The program chosen or
+  running, the phase it is in, when it ends and how far it is; starting a
+  program from afar where the appliance allows it now, pausing and stopping.
+  `finished` happens when a program ends, `alert` when the appliance asks
+  for something (rinse aid, a full tray), with its words for it.
+status: stable
+matter: {cluster: 0x0060, name: Operational State, note: "Its states Stopped, Running, Paused and Error, with the countdown as ends_at; the program as the appliance's mode cluster (Laundry Washer Mode 0x0051, Dishwasher Mode 0x0059, Oven Mode 0x0049)."}
+values:
+  - id: state
+    title: Doing
+    type: enum
+    options: [off, idle, delayed, running, paused, action_required, finished, error]
+    changes: on-change
+  - id: program
+    title: Program
+    type: enum
+    options_from_device: true
+    changes: on-change
+    optional: true
+  - id: phase
+    title: Phase
+    type: text
+    changes: on-change
+    optional: true
+  - id: ends_at
+    title: Ends at
+    type: instant
+    changes: on-change
+    optional: true
+  - id: progress
+    title: Done
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    step: 1
+    changes: periodic
+    optional: true
+  - id: remote_start
+    title: Can be started from afar
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: error
+    title: Problem
+    type: text
+    changes: on-change
+    optional: true
+commands:
+  - id: start
+    title: Start a program
+    feature: remote_start
+    args:
+      - {id: program, type: enum, required: false}
+  - id: pause
+    title: Pause
+    feature: pause
+  - id: resume
+    title: Resume
+  - id: stop
+    title: Stop
+    feature: stop
+events:
+  - id: finished
+    title: Program finished
+  - id: alert
+    title: Needs attention
+    data:
+      - {id: text, type: text}
+features:
+  - {id: remote_start, title: Starts a program from afar while the appliance allows it}
+  - {id: pause, title: Pauses and resumes a program}
+  - {id: stop, title: Stops a program}
+suggests_kinds: [washer, dryer, dishwasher, oven, coffee_maker]

@@ -1,0 +1,57 @@
+# Releases zwsm, for every machine HomeSM's packages need. Every release has a
+# number of its own, which the shared steps make:
+#   a merge to main, once its check   0.9.0-dev.1, a pre-release
+#   has passed
+#   "Run workflow" with "beta"        0.9.0-beta.1, a pre-release: of the newest
+#                                     build on dev
+#   "Run workflow" with "stable"      0.9.0: of the newest beta that is not stable
+#                                     yet, or, where none waits, of the newest
+#                                     build on dev
+# A beta and a stable release are made of another build when it is named.
+# HomeSM takes betas and stable versions, so what is merged after one waits for
+# the next. The programs are built with homesm-kit/packaging/module.sh. The steps
+# are the organisation's shared ones:
+# https://github.com/homesm/.github/blob/main/docs/workflows.md#module
+name: release
+
+on:
+  workflow_run:
+    workflows: [check]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "What to release"
+        type: choice
+        options: [beta, stable]
+        default: beta
+      build:
+        description: "The build it is made of, by its number or commit; left out: for a beta the newest on dev, for stable the newest beta that is not stable yet, or else the newest on dev"
+        type: string
+        default: ""
+      dry-run:
+        description: "Say what would be released, and release nothing"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  release:
+    # Only a check that passed for a push to main leads to a build on dev: a
+    # pull request's never does, whatever its branch is called.
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')) }}
+    # The shared release needs exactly these five.
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+      attestations: write
+      issues: read
+    uses: homesm/.github/.github/workflows/module.yml@main
+    with:
+      name: zwsm
+      channel: ${{ inputs.channel || '' }}
+      build: ${{ inputs.build || '' }}
+      dry-run: ${{ inputs.dry-run || false }}

@@ -1,0 +1,11 @@
+id: carbon_monoxide
+title: Carbon monoxide
+description: Whether a dangerous level of carbon monoxide is detected.
+status: stable
+matter: {cluster: 0x005C, name: Smoke CO Alarm, feature: COAlarm}
+values:
+  - id: detected
+    title: Carbon monoxide detected
+    type: boolean
+    changes: on-change
+suggests_kinds: [smoke_sensor]

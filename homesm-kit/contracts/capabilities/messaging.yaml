@@ -1,0 +1,60 @@
+id: messaging
+title: Messages
+description: >
+  A place outside HomeSM that messages go to: a chat on Telegram, a Slack or
+  Teams channel, a Matrix room, a mailbox, a web address. `send` sends a
+  message with a title, its text, an importance and up to three buttons;
+  `reference` is given back with an answer, so that the sender can tell
+  which message was answered. A part with the feature `buttons` shows the
+  buttons and reports which one was pressed; one with `replies` takes an
+  answer in words (the number or the words of a button, or anything else).
+  Elsewhere the buttons are written out after the text and nothing is
+  answered. `answered` reports an answer: the button (1 to 3, or 0 for words
+  that are none of them), the button's label or the words, who answered as
+  the service names them, and the message's reference. The text is at most
+  4,000 characters; a service that takes less gets it shortened.
+  A part with the feature `pictures` also takes `picture`, the address of
+  a still picture on this machine (a camera's `snapshot`), and attaches
+  the JPEG to the message; a picture it cannot fetch leaves the message
+  without it.
+  A part with neither may still report an acknowledgement as an answer (a
+  Pushover emergency): its button when the message has one, else button 0.
+  A part with the feature `commands` reports a command of the chat's own
+  (`/lights_off` on Telegram) as `command`: its word in lower case, without
+  the slash, what follows it in the message (`args`, its lines kept, at most
+  1,000 characters; absent when nothing does) and who sent it; the core
+  runs the routine a person gave it, and itself answers `/buy` and `/list`
+  with the home's lists.
+status: stable
+commands:
+  - id: send
+    title: Send a message
+    args:
+      - {id: text, type: text, required: true, max: 4000}
+      - {id: title, type: text, required: false, max: 200}
+      - {id: importance, type: enum, required: false, options: [low, normal, high]}
+      - {id: button_1, type: text, required: false, max: 40}
+      - {id: button_2, type: text, required: false, max: 40}
+      - {id: button_3, type: text, required: false, max: 40}
+      - {id: reference, type: text, required: false, max: 60}
+      - {id: picture, type: text, required: false, max: 300}
+events:
+  - id: answered
+    title: Answered
+    data:
+      - {id: button, type: integer, unit: count, min: 0, max: 3}
+      - {id: text, type: text}
+      - {id: by, type: text}
+      - {id: reference, type: text}
+  - id: command
+    title: A command of the chat's own
+    data:
+      - {id: text, type: text}
+      - {id: args, type: text}
+      - {id: by, type: text}
+features:
+  - {id: buttons, title: Shows buttons and says which was pressed}
+  - {id: replies, title: Takes an answer in words}
+  - {id: pictures, title: Attaches a still picture}
+  - {id: commands, title: Takes commands of the chat's own}
+suggests_kinds: [message_channel]

@@ -1,0 +1,42 @@
+id: gas_meter
+title: Gas meter
+description: >
+  The gas a meter counted since it started counting: its volume, in litres
+  (a meter's m³ are 1,000 L each), and, for a meter that counts gas as
+  energy too (in kWh, as some meters and bills do), that energy; and the
+  flow now, where the meter tells it, in litres a minute (60 L/h and
+  0.06 m³/h are 1 L/min). A volume of gas holds as much energy as
+  its calorific value says (kWh/m³ or MJ/m³, on the gas bill), which differs
+  by supplier and month, so a volume is never turned into energy by a fixed
+  factor. Gas is never an `energy_meter`'s, so its energy is never added to
+  the electricity a home used.
+status: stable
+values:
+  - id: volume
+    title: Gas used
+    type: number
+    unit: litre
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: total
+  - id: energy
+    title: Energy in the gas
+    type: number
+    unit: watt_hour
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: flow
+    title: Flow
+    type: number
+    unit: litre_per_minute
+    min: 0
+    max: 10000
+    decimals: 3
+    changes: periodic
+    statistics: measurement
+    optional: true
+suggests_kinds: [gas_meter]

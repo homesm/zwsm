@@ -1,0 +1,241 @@
+id: calendar
+title: Calendar
+description: >
+  A calendar: one kept in HomeSM, one synced with a person's account, or one
+  read from a link that shares it. event is the title of what happens now
+  (several at once joined with ", "), none between events; next_event and
+  next_starts are the next event to begin and when; today lists the titles
+  of today's events, in the order they begin. An all-day event lasts from
+  midnight to midnight. started and ended happen when an event begins and
+  ends, soon a set time before it begins; each carries the event's title as
+  text, with its facts beside it. A calendar that takes events (feature
+  write): add_event puts one in it, remove_event takes one out, by its title
+  or, with event, by its id, and then title is ignored (any text, an empty
+  one included). event, occurrence, scope, unique, except, private and
+  copy_of go only to a part that also lists change; copy_of comes from the
+  core alone, for an event's copies in other calendars: with add_event it
+  makes a copy, and change_event or remove_event with copy_of and no event
+  reach the copy the module made of that event. With feature change,
+  change_event changes one, all of it, one occurrence or from one occurrence
+  on. With feature track, added, changed and removed say that an event was
+  added, changed (changed: which fields, separated by commas) or removed in
+  the calendar's store, and reminder that one of an event's own reminders is
+  due. add_event's result event is the id the calendar gave the new event
+  (a synced calendar's module names it once it holds the write). A synced
+  calendar's write is held by its module and delivered later;
+  write_failed says that one was given up after 24 hours (reason: refused,
+  unreachable, sign_in_again or conflict). private marks an event private; a
+  synced calendar writes it as its provider's private mark, and a copy
+  carries its original's. Lists travel as text: people and tags are ids and
+  words separated by commas, reminders minutes separated by commas, and the
+  argument except the starts of the occurrences left out, separated by
+  commas, each as starts is written.
+status: stable
+values:
+  - id: event
+    title: Now
+    type: text
+    changes: on-change
+  - id: next_event
+    title: Next
+    type: text
+    changes: on-change
+  - id: next_starts
+    title: Next starts
+    type: instant
+    changes: on-change
+  - id: today
+    title: Today
+    type: text
+    changes: on-change
+commands:
+  - id: add_event
+    title: Add an event
+    feature: write
+    args:
+      - {id: title, type: text, required: true}
+      - {id: starts, type: instant, required: true}
+      - {id: ends, type: instant, required: false}
+      - {id: duration, type: duration, required: false, max: P30D}
+      - {id: all_day, type: boolean, required: false}
+      - {id: event, type: text, required: false}
+      - {id: unique, type: boolean, required: false}
+      - {id: people, type: text, required: false}
+      - {id: place, type: text, required: false}
+      - {id: place_zone, type: text, required: false}
+      - {id: tags, type: text, required: false}
+      - {id: reminders, type: text, required: false}
+      - {id: zone, type: text, required: false}
+      - {id: notes, type: text, required: false}
+      - {id: repeat, type: text, required: false}
+      - {id: except, type: text, required: false}
+      - {id: status, type: enum, required: false, options: [confirmed, tentative, cancelled]}
+      - {id: busy, type: boolean, required: false}
+      - {id: private, type: boolean, required: false}
+      - {id: copy_of, type: text, required: false}
+    result:
+      - {id: event, type: text}
+  - id: remove_event
+    title: Remove an event
+    feature: write
+    args:
+      - {id: title, type: text, required: true}
+      - {id: starts, type: instant, required: false}
+      - {id: event, type: text, required: false}
+      - {id: occurrence, type: text, required: false}
+      - {id: scope, type: enum, required: false, options: [this, following, all]}
+      - {id: copy_of, type: text, required: false}
+  - id: change_event
+    title: Change an event
+    feature: change
+    args:
+      - {id: event, type: text, required: false}
+      - {id: find, type: text, required: false}
+      - {id: at, type: instant, required: false}
+      - {id: occurrence, type: text, required: false}
+      - {id: scope, type: enum, required: false, options: [this, following, all]}
+      - {id: title, type: text, required: false}
+      - {id: starts, type: instant, required: false}
+      - {id: ends, type: instant, required: false}
+      - {id: duration, type: duration, required: false, max: P30D}
+      - {id: all_day, type: boolean, required: false}
+      - {id: people, type: text, required: false}
+      - {id: place, type: text, required: false}
+      - {id: place_zone, type: text, required: false}
+      - {id: tags, type: text, required: false}
+      - {id: reminders, type: text, required: false}
+      - {id: zone, type: text, required: false}
+      - {id: notes, type: text, required: false}
+      - {id: repeat, type: text, required: false}
+      - {id: except, type: text, required: false}
+      - {id: status, type: enum, required: false, options: [confirmed, tentative, cancelled]}
+      - {id: busy, type: boolean, required: false}
+      - {id: private, type: boolean, required: false}
+      - {id: copy_of, type: text, required: false}
+features:
+  - {id: write, title: "Takes events: add_event and remove_event"}
+  - {id: change, title: "Changes events: change_event"}
+  - {id: track, title: "Tells what changed in it: added, changed, removed, reminder"}
+events:
+  - id: started
+    title: Event started
+    data:
+      - {id: text, type: text}
+      - {id: event, type: text}
+      - {id: occurrence, type: text}
+      - {id: starts, type: instant}
+      - {id: ends, type: instant}
+      - {id: all_day, type: boolean}
+      - {id: place, type: text}
+      - {id: people, type: text}
+      - {id: tags, type: text}
+      - {id: busy, type: boolean}
+      - {id: private, type: boolean}
+      - {id: kind, type: text}
+      - {id: origin, type: text}
+  - id: ended
+    title: Event ended
+    data:
+      - {id: text, type: text}
+      - {id: event, type: text}
+      - {id: occurrence, type: text}
+      - {id: starts, type: instant}
+      - {id: ends, type: instant}
+      - {id: all_day, type: boolean}
+      - {id: place, type: text}
+      - {id: people, type: text}
+      - {id: tags, type: text}
+      - {id: busy, type: boolean}
+      - {id: private, type: boolean}
+      - {id: kind, type: text}
+      - {id: origin, type: text}
+  - id: soon
+    title: Event soon
+    data:
+      - {id: text, type: text}
+      - {id: event, type: text}
+      - {id: occurrence, type: text}
+      - {id: starts, type: instant}
+      - {id: ends, type: instant}
+      - {id: all_day, type: boolean}
+      - {id: place, type: text}
+      - {id: people, type: text}
+      - {id: tags, type: text}
+      - {id: busy, type: boolean}
+      - {id: private, type: boolean}
+      - {id: kind, type: text}
+      - {id: origin, type: text}
+  - id: added
+    title: Event added
+    data:
+      - {id: text, type: text}
+      - {id: event, type: text}
+      - {id: occurrence, type: text}
+      - {id: starts, type: instant}
+      - {id: ends, type: instant}
+      - {id: all_day, type: boolean}
+      - {id: place, type: text}
+      - {id: people, type: text}
+      - {id: tags, type: text}
+      - {id: busy, type: boolean}
+      - {id: private, type: boolean}
+      - {id: kind, type: text}
+      - {id: origin, type: text}
+  - id: changed
+    title: Event changed
+    data:
+      - {id: text, type: text}
+      - {id: event, type: text}
+      - {id: occurrence, type: text}
+      - {id: starts, type: instant}
+      - {id: ends, type: instant}
+      - {id: all_day, type: boolean}
+      - {id: place, type: text}
+      - {id: people, type: text}
+      - {id: tags, type: text}
+      - {id: busy, type: boolean}
+      - {id: private, type: boolean}
+      - {id: kind, type: text}
+      - {id: origin, type: text}
+      - {id: changed, type: text}
+  - id: removed
+    title: Event removed
+    data:
+      - {id: text, type: text}
+      - {id: event, type: text}
+      - {id: occurrence, type: text}
+      - {id: starts, type: instant}
+      - {id: ends, type: instant}
+      - {id: all_day, type: boolean}
+      - {id: place, type: text}
+      - {id: people, type: text}
+      - {id: tags, type: text}
+      - {id: busy, type: boolean}
+      - {id: private, type: boolean}
+      - {id: kind, type: text}
+      - {id: origin, type: text}
+  - id: reminder
+    title: Event reminder
+    data:
+      - {id: text, type: text}
+      - {id: event, type: text}
+      - {id: occurrence, type: text}
+      - {id: starts, type: instant}
+      - {id: ends, type: instant}
+      - {id: all_day, type: boolean}
+      - {id: place, type: text}
+      - {id: people, type: text}
+      - {id: tags, type: text}
+      - {id: busy, type: boolean}
+      - {id: private, type: boolean}
+      - {id: kind, type: text}
+      - {id: origin, type: text}
+      - {id: minutes, type: integer}
+  - id: write_failed
+    title: Event not saved
+    data:
+      - {id: event, type: text}
+      - {id: occurrence, type: text}
+      - {id: op, type: text}
+      - {id: reason, type: text}
+suggests_kinds: [calendar]

@@ -1,0 +1,16 @@
+id: internet_connection
+title: Internet connection
+description: Whether a router is connected to the internet, and the address the internet sees it at.
+status: stable
+values:
+  - id: state
+    title: Connection
+    type: enum
+    options: [connected, connecting, disconnecting, disconnected, unconfigured]
+    changes: on-change
+  - id: external_address
+    title: Internet address
+    type: text
+    changes: on-change
+    optional: true
+suggests_kinds: [router]
