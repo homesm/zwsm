@@ -1,0 +1,50 @@
+id: energy_meter
+title: Energy
+description: >
+  The electrical energy that went through a part since its meter started
+  counting, each way on its own: `imported` is energy into the part,
+  `exported` energy out of it. Power (`power_measurement`) is positive into
+  the part, so a part that gives energy out has a negative power. A grid
+  meter imports what the home drew from the grid and exports what it
+  returned; a solar inverter imports its own draw (at night) and exports what
+  it produced; a home battery imports what charged it and exports what it
+  discharged; an EV charger imports what went into the car and exports what
+  came from the car. Heat, gas and water are never an energy meter's: they
+  have `heat_meter`, `gas_meter` and `water_meter`, so they are never added
+  to electricity. A module reports `imported` and `exported` where the meter
+  counts each way on its own, and `net` where it counts both in one register,
+  rising with what goes in and falling with what comes out; never both for
+  one register. A part that lists `net` reports neither `imported` nor
+  `exported`: the core gives them, split from `net` by each step between
+  readings (a rise is imported, a fall exported), so every reader sees them
+  as a meter's. Which role a part plays in the home (grid, solar, a
+  consumer) is the person's to say, never the module's.
+status: stable
+matter: {cluster: 0x0091, name: Electrical Energy Measurement, note: "Matter stores milliwatt-hours; CumulativeEnergyImported is imported, CumulativeEnergyExported exported."}
+values:
+  - id: imported
+    title: Energy used
+    type: number
+    unit: watt_hour
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: total
+  - id: exported
+    title: Energy given out
+    type: number
+    unit: watt_hour
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: net
+    title: Net energy
+    type: number
+    unit: watt_hour
+    decimals: 0
+    changes: periodic
+    statistics: net
+    optional: true
+suggests_kinds: [plug, power_meter]

@@ -1,0 +1,44 @@
+id: processor
+title: Processor
+description: >
+  How busy a machine's processor is: the share of time it worked since the
+  last reading, and the load averages where the machine keeps them.
+status: stable
+values:
+  - id: usage
+    title: Processor use
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: load_1
+    title: Load over 1 minute
+    type: number
+    unit: count
+    min: 0
+    decimals: 2
+    optional: true
+    changes: periodic
+    statistics: measurement
+  - id: load_5
+    title: Load over 5 minutes
+    type: number
+    unit: count
+    min: 0
+    decimals: 2
+    optional: true
+    changes: periodic
+    statistics: measurement
+  - id: load_15
+    title: Load over 15 minutes
+    type: number
+    unit: count
+    min: 0
+    decimals: 2
+    optional: true
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [computer]

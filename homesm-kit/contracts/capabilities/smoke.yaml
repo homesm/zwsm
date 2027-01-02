@@ -1,0 +1,11 @@
+id: smoke
+title: Smoke
+description: Whether smoke is detected.
+status: stable
+matter: {cluster: 0x005C, name: Smoke CO Alarm, feature: SmokeAlarm}
+values:
+  - id: detected
+    title: Smoke detected
+    type: boolean
+    changes: on-change
+suggests_kinds: [smoke_sensor]

@@ -1,0 +1,71 @@
+id: heat_meter
+title: Heat meter
+description: >
+  The heat a meter counted since it started counting: a home's heat from
+  district heating or a shared boiler, or what a heat pump gave its heating
+  circuit; and, where the meter tells them, the heat power now, the volume of
+  water that went through it, the temperatures of the water going out to the
+  radiators or the floor (supply) and coming back (return), and the flow now,
+  in litres a minute (60 L/h and 0.06 m³/h are 1 L/min).
+  Heat is energy in Wh, but never an `energy_meter`'s, so it is never added
+  to the electricity a home used.
+status: stable
+values:
+  - id: energy
+    title: Heat
+    type: number
+    unit: watt_hour
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: total
+  - id: power
+    title: Heat power
+    type: number
+    unit: watt
+    min: 0
+    max: 1000000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: volume
+    title: Water through it
+    type: number
+    unit: litre
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: supply_temperature
+    title: Supply temperature
+    type: number
+    unit: celsius
+    min: 0
+    max: 150
+    decimals: 1
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: return_temperature
+    title: Return temperature
+    type: number
+    unit: celsius
+    min: 0
+    max: 150
+    decimals: 1
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: flow
+    title: Flow
+    type: number
+    unit: litre_per_minute
+    min: 0
+    max: 10000
+    decimals: 3
+    changes: periodic
+    statistics: measurement
+    optional: true
+suggests_kinds: [heat_meter, heat_pump]

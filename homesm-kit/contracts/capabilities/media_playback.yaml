@@ -1,0 +1,50 @@
+id: media_playback
+title: Playback
+description: Plays, pauses and skips what a media player plays.
+status: stable
+matter: {cluster: 0x0506, name: Media Playback}
+values:
+  - id: state
+    title: Playing
+    type: enum
+    options: [playing, paused, stopped, off]
+    changes: on-change
+  - id: title
+    title: Now playing
+    type: text
+    changes: on-change
+    optional: true
+  - id: artist
+    title: Artist
+    type: text
+    changes: on-change
+    optional: true
+  - id: album
+    title: Album
+    type: text
+    changes: on-change
+    optional: true
+  - id: art
+    title: Album art address
+    type: text
+    changes: on-change
+    optional: true
+commands:
+  - id: play
+    title: Play
+  - id: pause
+    title: Pause
+  - id: stop
+    title: Stop
+  - id: next
+    title: Next
+  - id: previous
+    title: Previous
+  - id: play_url
+    title: Play an address
+    feature: play_url
+    args:
+      - {id: url, type: text, required: true}
+features:
+  - {id: play_url, title: Plays a stream or a file from an address}
+suggests_kinds: [media_player, speaker, tv]

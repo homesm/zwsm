@@ -1,0 +1,25 @@
+id: data_rate
+title: Data rate
+description: >
+  How fast data flows through a connection, received and sent; on a router,
+  from and to the internet. Each reading is the average since the reading
+  before it.
+status: stable
+values:
+  - id: received
+    title: Receiving
+    type: number
+    unit: bit_per_second
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: sent
+    title: Sending
+    type: number
+    unit: bit_per_second
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [router]

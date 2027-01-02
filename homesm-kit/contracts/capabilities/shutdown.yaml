@@ -1,0 +1,13 @@
+id: shutdown
+title: Shut down
+description: >
+  Turns a machine off: what it does stops until it is started again with
+  its power button, or with Wake on LAN where the machine allows it. Screens
+  ask before they send it. The outcome is confirmed when the machine
+  accepts it.
+status: stable
+commands:
+  - id: shut_down
+    title: Shut down
+category: config
+suggests_kinds: [nas, computer]

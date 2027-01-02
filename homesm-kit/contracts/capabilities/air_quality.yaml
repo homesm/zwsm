@@ -1,0 +1,12 @@
+id: air_quality
+title: Air quality
+description: The device's own judgement of how good the air is.
+status: stable
+matter: {cluster: 0x005B, name: Air Quality}
+values:
+  - id: level
+    title: Air quality
+    type: enum
+    options: [good, fair, moderate, poor, very_poor, extremely_poor]
+    changes: on-change
+suggests_kinds: [air_quality_sensor, air_purifier]

@@ -1,0 +1,11 @@
+id: contact
+title: Open or closed
+description: Whether a door, window or drawer is open.
+status: stable
+matter: {cluster: 0x0045, name: Boolean State, device_type: 0x0015, note: "StateValue true means contact, that is closed; open is its negation."}
+values:
+  - id: open
+    title: Open
+    type: boolean
+    changes: on-change
+suggests_kinds: [contact_sensor]

@@ -1,0 +1,29 @@
+id: volume
+title: Volume
+description: How loud a speaker or a television plays, and whether it is muted.
+status: stable
+matter: {cluster: 0x0008, name: Level Control, note: "Matter speakers use Level Control for volume and On/Off for mute."}
+values:
+  - id: volume
+    title: Volume
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    step: 1
+    changes: on-change
+  - id: muted
+    title: Muted
+    type: boolean
+    changes: on-change
+    optional: true
+commands:
+  - id: set_volume
+    title: Set the volume
+    args:
+      - {id: volume, type: number, unit: percent, min: 0, max: 100, required: true}
+  - id: mute
+    title: Mute or unmute
+    args:
+      - {id: muted, type: boolean, required: true}
+suggests_kinds: [media_player, speaker, tv]

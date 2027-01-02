@@ -1,0 +1,16 @@
+id: pm25_measurement
+title: Fine particles (PM2.5)
+description: The mass of particles smaller than 2.5 µm in a cubic metre of air.
+status: stable
+matter: {cluster: 0x042A, name: PM2.5 Concentration Measurement}
+values:
+  - id: pm25
+    title: Fine particles
+    type: number
+    unit: microgram_per_cubic_metre
+    min: 0
+    max: 1000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [air_quality_sensor, air_purifier]

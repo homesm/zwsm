@@ -1,0 +1,16 @@
+id: illuminance_measurement
+title: Light level
+description: How bright it is, in lux.
+status: stable
+matter: {cluster: 0x0400, name: Illuminance Measurement, note: "Matter stores 10000 * log10(lux) + 1; the module converts to lux."}
+values:
+  - id: illuminance
+    title: Light level
+    type: number
+    unit: lux
+    min: 0
+    max: 200000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [light_sensor, motion_sensor]

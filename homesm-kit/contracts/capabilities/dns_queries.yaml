@@ -1,0 +1,42 @@
+id: dns_queries
+title: Name lookups
+description: >
+  The names a DNS server looked up for the home's devices, as the server
+  counts them over its own period (AdGuard Home: the last 24 hours unless
+  it is set otherwise): how many it answered, how many it blocked as
+  advertising, tracking or on a filter's list, the share blocked, and how
+  long an answer took on average.
+status: stable
+values:
+  - id: queries
+    title: Lookups
+    type: integer
+    unit: count
+    min: 0
+    changes: periodic
+  - id: blocked
+    title: Blocked
+    type: integer
+    unit: count
+    min: 0
+    changes: periodic
+  - id: blocked_share
+    title: Share blocked
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 1
+    changes: periodic
+    optional: true
+    statistics: measurement
+  - id: response_time
+    title: Answer time
+    type: number
+    unit: second
+    min: 0
+    decimals: 3
+    changes: periodic
+    optional: true
+    statistics: measurement
+suggests_kinds: [dns_filter]

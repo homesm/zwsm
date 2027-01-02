@@ -1,0 +1,26 @@
+id: counter
+title: Counter
+description: >
+  A count of the home's own that goes up and down by a step and starts
+  again where it began: cups of coffee, times the door opened. The part's
+  limits on the count are its lowest, its highest and its step.
+status: stable
+values:
+  - id: count
+    title: Count
+    type: integer
+    unit: count
+    limits_from_device: true
+    changes: on-change
+commands:
+  - id: increment
+    title: Count up
+    args:
+      - {id: by, type: integer, unit: count, min: 1, required: false}
+  - id: decrement
+    title: Count down
+    args:
+      - {id: by, type: integer, unit: count, min: 1, required: false}
+  - id: reset
+    title: Start again
+suggests_kinds: [helper]

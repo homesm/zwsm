@@ -1,0 +1,18 @@
+[package]
+name = "zwsm-proto"
+description = "zwsm: the Z-Wave Serial API, command classes and security, without I/O"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes.workspace = true
+ccm.workspace = true
+x25519-dalek.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

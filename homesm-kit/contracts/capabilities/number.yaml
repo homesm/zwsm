@@ -1,0 +1,28 @@
+id: number
+title: Number
+description: >
+  A number that people and rules set and read: a counter, a target, a
+  limit. It is the home's own helper's, or one a device or a program
+  offers. It has no unit.
+status: stable
+values:
+  - id: value
+    title: Value
+    type: number
+    unit: count
+    limits_from_device: true
+    changes: on-change
+commands:
+  - id: set_value
+    title: Set the number
+    args:
+      - {id: value, type: number, unit: count, required: true}
+  - id: increment
+    title: Count up
+    args:
+      - {id: by, type: number, unit: count, min: 0, required: false}
+  - id: decrement
+    title: Count down
+    args:
+      - {id: by, type: number, unit: count, min: 0, required: false}
+suggests_kinds: [helper]

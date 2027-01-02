@@ -1,0 +1,349 @@
+# Declared kinds of devices and parts (architecture.md, "The home model").
+# A kind decides how a device is shown, grouped and named in speech, and
+# whether its commands need a confirmation. Capabilities only suggest a kind.
+format: 1
+kinds:
+  - id: light
+    title: Light
+    matter_device_types: [0x0100, 0x0101, 0x010C, 0x010D]
+    typical: [onoff, level, color_temperature, color]
+  - id: plug
+    title: Plug
+    matter_device_types: [0x010A, 0x010B]
+    typical: [onoff, power_measurement, energy_meter]
+  - id: switch
+    title: Switch
+    description: A switch built into the wall or a relay that switches a circuit.
+    matter_device_types: [0x0103, 0x0104]
+    typical: [onoff, button]
+  - id: remote
+    title: Remote
+    description: A remote or a wireless button that only sends events.
+    matter_device_types: [0x000F]
+    typical: [button, battery]
+  - id: motion_sensor
+    title: Motion sensor
+    matter_device_types: [0x0107]
+    typical: [occupancy, illuminance_measurement, battery]
+  - id: camera
+    title: Camera
+    description: A camera on the network, with its spotlight and siren where it has them.
+    matter_device_types: [0x0142, 0x0144, 0x0145]
+    typical: [camera]
+  - id: doorbell
+    title: Doorbell
+    description: A doorbell with or without a camera; its press is the event of a part with button.
+    matter_device_types: [0x0141, 0x0143, 0x0148]
+    typical: [camera, button]
+  - id: contact_sensor
+    title: Door or window sensor
+    matter_device_types: [0x0015]
+    typical: [contact, battery]
+  - id: leak_sensor
+    title: Water leak sensor
+    matter_device_types: [0x0043]
+    typical: [water_leak, battery]
+  - id: climate_sensor
+    title: Temperature and humidity sensor
+    matter_device_types: [0x0302, 0x0307, 0x0305]
+    typical: [temperature_measurement, humidity_measurement, pressure_measurement, battery]
+  - id: light_sensor
+    title: Light sensor
+    matter_device_types: [0x0106]
+    typical: [illuminance_measurement]
+  - id: power_meter
+    title: Energy meter
+    matter_device_types: [0x0510]
+    typical: [power_measurement, energy_meter]
+  - id: grid_meter
+    title: Grid meter
+    description: A meter on the home's connection to the grid, of what the home draws from it and returns to it, such as a smart meter or its reader, a clamp on the incoming cable or an inverter's own meter at the grid point.
+    typical: [power_measurement, energy_meter]
+  - id: home_meter
+    title: Home use meter
+    description: A meter of everything the home uses, such as a hybrid inverter's meter of the home's load.
+    typical: [power_measurement, energy_meter]
+  - id: home_battery
+    title: Home battery
+    description: A battery that stores the home's electricity, from its solar panels or the grid, and gives it back to the home.
+    matter_device_types: [0x0018]
+    typical: [energy_storage, energy_meter, power_measurement]
+  - id: solar_inverter
+    title: Solar inverter
+    description: The inverter that turns the power of the home's solar panels into the home's electricity.
+    matter_device_types: [0x0017]
+    typical: [energy_meter, power_measurement]
+  - id: gas_meter
+    title: Gas meter
+    description: A meter that counts the gas the home or one of its appliances uses.
+    typical: [gas_meter]
+  - id: water_meter
+    title: Water meter
+    description: A meter that counts the water the home, its hot water or one tap uses.
+    typical: [water_meter]
+  - id: heat_meter
+    title: Heat meter
+    description: A meter that counts the heat the home takes from district heating or a shared boiler, or that a heat pump gives its heating.
+    typical: [heat_meter]
+  - id: heat_pump
+    title: Heat pump
+    description: A heat pump that heats or cools the home or its water, with the electricity it uses and the heat it gives where it tells them.
+    matter_device_types: [0x0309]
+    typical: [power_measurement, energy_meter, heat_meter, thermostat]
+  - id: thermostat
+    title: Thermostat
+    matter_device_types: [0x0301]
+    typical: [temperature_measurement]
+    protected: false
+  - id: blind
+    title: Blind
+    matter_device_types: [0x0202]
+    typical: [window_covering]
+  - id: curtain
+    title: Curtain
+    typical: [window_covering]
+  - id: shutter
+    title: Shutter
+    typical: [window_covering]
+  - id: garage_door
+    title: Garage door
+    typical: [window_covering]
+    protected: true
+  - id: gate
+    title: Gate
+    typical: [window_covering]
+    protected: true
+  - id: radiator_valve
+    title: Radiator valve
+    typical: [thermostat, temperature_measurement, battery]
+  - id: air_conditioner
+    title: Air conditioner
+    matter_device_types: [0x0072]
+    typical: [onoff, thermostat, fan, temperature_measurement]
+  - id: lock
+    title: Lock
+    matter_device_types: [0x000A]
+    typical: [lock, battery]
+    protected: true
+  - id: fan
+    title: Fan
+    matter_device_types: [0x002B]
+    typical: [onoff, fan]
+  - id: air_purifier
+    title: Air purifier
+    matter_device_types: [0x002D]
+    typical: [onoff, fan, pm25_measurement, air_quality]
+  - id: air_quality_sensor
+    title: Air quality sensor
+    matter_device_types: [0x002C]
+    typical: [co2_measurement, pm25_measurement, tvoc_measurement, air_quality, temperature_measurement, humidity_measurement]
+  - id: valve
+    title: Valve
+    matter_device_types: [0x0042]
+    typical: [valve]
+  - id: siren
+    title: Siren
+    typical: [siren]
+  - id: alarm
+    title: Alarm system
+    typical: [alarm_panel]
+    protected: true
+  - id: smoke_sensor
+    title: Smoke or carbon monoxide alarm
+    matter_device_types: [0x0076]
+    typical: [smoke, carbon_monoxide, battery]
+  - id: media_player
+    title: Media player
+    matter_device_types: [0x0028]
+    typical: [onoff, media_playback, volume]
+  - id: speaker
+    title: Speaker
+    matter_device_types: [0x0022]
+    typical: [media_playback, volume]
+  - id: tv
+    title: Television
+    matter_device_types: [0x0023]
+    typical: [onoff, media_playback, volume, tv_remote]
+  - id: media_server
+    title: Media server
+    description: A server on the home network that holds music, films and pictures to play on the home's players, such as a NAS's DLNA server.
+    typical: [media_library]
+  - id: vacuum
+    title: Robot vacuum
+    matter_device_types: [0x0074]
+    typical: [vacuum, battery]
+  - id: car
+    title: Car
+    description: A car, electric or not, through its maker's service, an aggregator or a box in the car.
+    typical: [vehicle]
+    protected: true
+  - id: ev_charger
+    title: EV charger
+    description: A charger for electric cars, a wallbox, through its own protocol (OCPP) or a charging manager such as evcc.
+    matter_device_types: [0x050C]
+    typical: [ev_charger]
+    protected: false
+  - id: router
+    title: Router
+    description: The router that connects the home to the internet.
+    typical: [internet_connection, data_rate]
+  - id: helper
+    title: Helper
+    description: Something of the home's own with no device behind it (a switch, a choice, a number, a text, a date, a button, a group of lamps, a value worked out from others), for rules and people to set and read.
+    typical: [onoff, choice, number, timer, flag, text, date_time, push_button, counter, figure]
+  - id: list
+    title: List
+    description: A shopping or to-do list of the home's own.
+    typical: [list]
+  - id: computer
+    title: Computer
+    description: A machine that runs programs, such as the one HomeSM runs on.
+    typical: [processor, memory, storage, uptime, temperature_measurement]
+  - id: home_energy
+    title: Home energy
+    description: The figures of a home's electricity as a whole, kept by HomeSM itself, one for each home.
+    typical: [home_energy]
+  - id: other
+    title: Other
+    typical: []
+  - id: weather
+    title: Weather
+    description: The weather at a place, now and ahead, from a weather service on the internet.
+    typical: [weather]
+  - id: solar_forecast
+    title: Solar forecast
+    description: What a home's solar panels are expected to produce, from a forecast service on the internet.
+    typical: [solar_forecast]
+  - id: power_grid
+    title: Electricity grid
+    description: The public electricity grid the home draws from, as a service on the internet reports it.
+    typical: [carbon_intensity, grid_mix, electricity_price]
+  - id: tag
+    title: Tag
+    description: A small tag or beacon that someone carries or that is fixed to something, heard to tell whether it is near.
+    typical: [presence, signal, battery]
+  - id: phone
+    title: Phone
+    description: A person's phone, seen on the home network, to tell whether it is at home.
+    typical: [presence]
+  - id: tracker
+    title: Tracker
+    description: A tracker that says where something is on the map, carried by a person, on a pet, a bike or a bag.
+    typical: [location, battery]
+  - id: message_channel
+    title: Message channel
+    description: A place outside HomeSM that messages go to, such as a chat, a channel, a room, a mailbox or a web address.
+    typical: [messaging]
+  - id: message_topic
+    title: Message topic
+    description: A topic on a message broker, such as an MQTT topic, whose messages HomeSM reads and to which it may publish.
+    typical: [message_topic]
+  - id: radio
+    title: Internet radio
+    description: The radio stations on the internet that the home keeps, to play on its speakers and media players.
+    typical: [radio_station]
+  - id: calendar
+    title: Calendar
+    description: A person's calendar from a service that shares it, such as Google Calendar, Outlook or Nextcloud.
+    typical: [calendar]
+  - id: web_value
+    title: Value from the web
+    description: A value read from a web address a person gave, such as a price, a level or a count.
+    typical: [web_value]
+  - id: command
+    title: Command
+    description: A program on the machine HomeSM runs on, defined by an administrator, that rules and people with the right run, or whose output is read as a value.
+    typical: [command_line]
+  - id: data_export
+    title: Data export
+    description: A copy of the home's readings and statistics sent to a database of the person's own, such as InfluxDB.
+    typical: [data_export]
+  - id: web_service
+    title: Web service
+    description: A web service of the person's own that rules send requests to, its address and secret kept in the messages module.
+    typical: [web_request]
+  - id: mcp_server
+    title: MCP server
+    description: A server of the person's own that offers tools over the Model Context Protocol, which an AI model may call when a rule or a person asks it a question.
+    typical: [mcp_tools]
+  - id: ai_model
+    title: AI model
+    description: An AI model that answers questions in words, reached through a service, such as Anthropic's Claude or Google's Gemini with the person's own API key.
+    typical: [language_model]
+  - id: voice
+    title: Voice
+    description: A voice that speaks text on the home's speakers, from a text-to-speech service such as ElevenLabs.
+    typical: [speech]
+  - id: printer
+    title: Printer
+    description: A printer on the home network, with its state and what is left of its ink or toner.
+    typical: [printer, supply_level]
+  - id: access_point
+    title: Access point
+    description: A Wi-Fi access point of the home network, with the devices connected to it.
+    typical: [network_clients, uptime, restart]
+  - id: network_switch
+    title: Network switch
+    description: A network switch, with the devices on its ports and the power over Ethernet it gives them.
+    typical: [network_clients, uptime, onoff, power_measurement, restart]
+  - id: nas
+    title: NAS
+    description: A machine on the home network that keeps the home's files, with its volumes and disks.
+    typical: [storage, storage_health, processor, memory, uptime, temperature_measurement, restart, shutdown]
+  - id: ups
+    title: UPS
+    description: A battery that keeps machines running through a power cut, an uninterruptible power supply.
+    typical: [ups, battery, power_measurement]
+  - id: dns_filter
+    title: DNS filter
+    description: A DNS server of the home that blocks advertising and tracking for its devices, such as AdGuard Home.
+    typical: [dns_queries, onoff]
+  - id: speed_test
+    title: Internet speed test
+    description: The home's connection to the internet, measured against a test server.
+    typical: [speed_test]
+  - id: washer
+    title: Washing machine
+    description: A washing machine, or a washer-dryer, that runs programs.
+    matter_device_types: [0x0073]
+    typical: [operational_state, contact]
+  - id: dryer
+    title: Tumble dryer
+    matter_device_types: [0x007C]
+    typical: [operational_state, contact]
+  - id: dishwasher
+    title: Dishwasher
+    matter_device_types: [0x0075]
+    typical: [operational_state, contact]
+  - id: oven
+    title: Oven
+    description: An oven, a steam oven or a microwave combined with one.
+    matter_device_types: [0x007B, 0x0079]
+    typical: [operational_state, temperature_measurement, contact, onoff]
+  - id: cooktop
+    title: Hob
+    matter_device_types: [0x0078]
+    typical: [onoff, operational_state]
+  - id: hood
+    title: Cooker hood
+    matter_device_types: [0x007A]
+    typical: [fan, onoff, level]
+  - id: fridge
+    title: Fridge
+    description: A fridge, a freezer or a fridge-freezer; each compartment a part of its own.
+    matter_device_types: [0x0070, 0x0071]
+    typical: [temperature_measurement, contact, onoff]
+  - id: coffee_maker
+    title: Coffee maker
+    description: A coffee machine that makes drinks as programs.
+    typical: [operational_state, onoff, supply_level]
+  - id: water_heater
+    title: Water heater
+    matter_device_types: [0x050F]
+    typical: [thermostat, temperature_measurement, onoff]
+  - id: humidifier
+    title: Humidifier
+    typical: [onoff, humidity_measurement, fan]
+  - id: dehumidifier
+    title: Dehumidifier
+    typical: [onoff, humidity_measurement, fan]

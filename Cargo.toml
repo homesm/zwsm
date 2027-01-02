@@ -1,0 +1,115 @@
+[package]
+name = "zwsm"
+version = "0.9.0"
+edition = "2024"
+rust-version = "1.99"
+license = "Apache-2.0"
+description = "Z-Wave system manager"
+publish = false
+default-run = "zwsm"
+
+[workspace]
+resolver = "3"
+members = ["crates/zwsm-proto", "crates/zwsm-driver", "crates/zwsm-emulator"]
+# Built as such but never linted or tested with the workspace: HomeSM's crates (homesm-kit/README.md)
+# and patched copies of dependencies.
+exclude = ["homesm-kit", "vendor/rumqttc"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "Apache-2.0"
+publish = false
+
+# Every direct dependency is listed in docs/dependencies.md with its reason. Versions follow
+# HomeSM's workspace where both use a crate, so the module build links one copy of each.
+[workspace.dependencies]
+zwsm-proto = { path = "crates/zwsm-proto" }
+zwsm-driver = { path = "crates/zwsm-driver" }
+zwsm-emulator = { path = "crates/zwsm-emulator" }
+tokio = { version = "1.54", default-features = false, features = ["rt", "macros", "net", "io-util", "sync", "time", "signal", "fs"] }
+tokio-serial = { version = "5.4", default-features = false }
+socket2 = { version = "0.6.5", features = ["all"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std", "ansi", "env-filter"] }
+aes = { version = "0.9", default-features = false }
+ccm = { version = "0.6", default-features = false }
+x25519-dalek = { version = "3", default-features = false, features = ["zeroize", "static_secrets"] }
+getrandom = "0.4"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+await_holding_lock = "deny"
+
+[lints]
+workspace = true
+
+[features]
+default = ["ui", "mqtt"]
+ui = []
+mqtt = ["dep:rumqttc", "dep:rustls", "dep:rustls-native-certs"]
+# The `module` role: zwsm as HomeSM's Z-Wave module (docs/homesm-module.md). HomeSM's
+# crates are the copies in homesm-kit/ (its README.md).
+homesm-module = ["dep:homesm-modkit", "dep:homesm-protocol", "dep:homesm-base"]
+
+[dependencies]
+zwsm-proto.workspace = true
+zwsm-driver.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+getrandom.workspace = true
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "ws", "tokio", "query"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "display"] }
+rumqttc = { version = "0.25", default-features = false, optional = true, features = ["use-rustls-no-provider"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"], optional = true }
+rustls-native-certs = { version = "0.8.5", optional = true }
+zwsm-emulator.workspace = true
+homesm-modkit = { path = "homesm-kit/crates/homesm-modkit", optional = true }
+homesm-protocol = { path = "homesm-kit/crates/homesm-protocol", optional = true }
+homesm-base = { path = "homesm-kit/crates/homesm-base", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+# The HomeSM module test plays the core over the module protocol's WebSocket (HomeSM's versions).
+futures-util = { version = "0.3.34", default-features = false, features = ["std", "sink"] }
+tokio-tungstenite = { version = "0.29", default-features = false, features = ["handshake"] }
+tokio = { version = "1.54", features = ["test-util", "rt-multi-thread"] }
+
+# rumqttc without the superseded rustls-webpki 0.102 (vendor/rumqttc/PROVENANCE.md).
+[patch.crates-io]
+rumqttc = { path = "vendor/rumqttc" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# Size-optimised: on an SMHUB the resident code is also what stays in memory.
+[profile.module]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[[bin]]
+name = "zwsm-emulator"
+path = "src/bin/emulator.rs"

@@ -1,0 +1,13 @@
+id: wake_on_lan
+title: Wake on LAN
+description: >
+  Wakes a machine that sleeps or is off, through its network adapter: a
+  magic packet with its MAC address, sent to every device on the home
+  network. The machine must allow it (in its firmware and its system), and
+  nothing comes back: a wake is confirmed only where the same part also
+  tells whether the machine answers (reachability).
+status: stable
+commands:
+  - id: wake
+    title: Wake
+suggests_kinds: [computer, tv]

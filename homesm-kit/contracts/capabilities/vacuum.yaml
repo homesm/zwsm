@@ -1,0 +1,72 @@
+id: vacuum
+title: Robot vacuum
+description: >
+  A robot that cleans floors and returns to its dock. Where it has them, its
+  suction, its mop's water and the way it mops, each one of the robot's own
+  levels (its limits `fan_speed`, `water_level` and `mop_mode`), and the
+  rooms of its map it cleans on their own (its limit `room`); `error` says
+  in the maker's words what stops it.
+status: stable
+matter: {cluster: 0x0054, name: RVC Run Mode, note: "With RVC Operational State (0x0061); the suction and the mop as RVC Clean Mode (0x0055), the rooms as Service Area (0x0150)."}
+values:
+  - id: state
+    title: Doing
+    type: enum
+    options: [docked, cleaning, paused, returning, idle, error]
+    changes: on-change
+  - id: error
+    title: Problem
+    type: text
+    changes: on-change
+    optional: true
+  - id: fan_speed
+    title: Suction
+    type: enum
+    options_from_device: true
+    changes: on-change
+    optional: true
+  - id: water_level
+    title: Mop water
+    type: enum
+    options_from_device: true
+    changes: on-change
+    optional: true
+  - id: mop_mode
+    title: Mopping
+    type: enum
+    options_from_device: true
+    changes: on-change
+    optional: true
+commands:
+  - id: start
+    title: Start cleaning
+  - id: pause
+    title: Pause
+  - id: return_to_dock
+    title: Go back to the dock
+  - id: clean_rooms
+    title: Clean rooms
+    feature: rooms
+    args:
+      - {id: rooms, type: text, required: true}
+  - id: set_fan_speed
+    title: Set the suction
+    feature: fan_speed
+    args:
+      - {id: fan_speed, type: enum, required: true}
+  - id: set_water_level
+    title: Set the mop water
+    feature: water_level
+    args:
+      - {id: water_level, type: enum, required: true}
+  - id: set_mop_mode
+    title: Set the mopping
+    feature: mop_mode
+    args:
+      - {id: mop_mode, type: enum, required: true}
+features:
+  - {id: rooms, title: "Cleans the rooms named, by its map's names joined with commas (\"Kitchen, Hall\")"}
+  - {id: fan_speed, title: Sets its suction}
+  - {id: water_level, title: Sets its mop's water}
+  - {id: mop_mode, title: Sets the way it mops}
+suggests_kinds: [vacuum]

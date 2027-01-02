@@ -1,0 +1,26 @@
+id: level
+title: Brightness or level
+description: >
+  A level from 0 to 100 percent: the brightness of a light, the speed of a
+  dimmer. 0 % is the lowest level the device can show, not off; off is
+  onoff.
+status: stable
+matter: {cluster: 0x0008, name: Level Control, note: "Matter stores 1-254; the module converts to percent."}
+values:
+  - id: level
+    title: Level
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    step: 1
+    changes: on-change
+commands:
+  - id: set_level
+    title: Set the level
+    args:
+      - {id: level, type: number, unit: percent, min: 0, max: 100, required: true}
+      - {id: transition, type: duration, required: false, max: PT10M}
+features:
+  - {id: transition, title: The device can fade to a new level}
+suggests_kinds: [light]

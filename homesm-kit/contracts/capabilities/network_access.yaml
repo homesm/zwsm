@@ -1,0 +1,19 @@
+id: network_access
+title: Network access
+description: >
+  Whether a device may use the home network, as the router or the Wi-Fi
+  system that serves it allows: a blocked device cannot connect until it is
+  allowed again, whatever network name or cable it tries. The router keeps
+  the block, so it holds while HomeSM is not running.
+status: stable
+values:
+  - id: allowed
+    title: Allowed on the network
+    type: boolean
+    changes: on-change
+commands:
+  - id: allow
+    title: Allow on the network
+  - id: block
+    title: Block from the network
+suggests_kinds: [phone, computer]

@@ -1,0 +1,30 @@
+id: rain_radar
+title: Rain radar
+description: >
+  Rain near a place as a weather service's radar shows it in its newest
+  picture, read again with each new picture (every 5 or 6 minutes). rain is
+  whether the radar shows rain, snow or hail within 2 km of the place;
+  distance is how far the nearest of it is, up to 25 km, and none when there
+  is none that close; frame is when the picture was taken. Rain moving at
+  30 km/h covers 10 km in 20 minutes, so "the nearest rain closer than 10 km"
+  is rain within about 20 minutes.
+status: stable
+values:
+  - id: rain
+    title: Rain here
+    type: boolean
+    changes: periodic
+  - id: distance
+    title: Nearest rain
+    type: number
+    unit: kilometre
+    min: 0
+    max: 25
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: frame
+    title: Radar picture
+    type: instant
+    changes: periodic
+suggests_kinds: [weather]

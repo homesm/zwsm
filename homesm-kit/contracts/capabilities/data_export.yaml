@@ -1,0 +1,22 @@
+id: data_export
+title: Data export
+description: >
+  An export of readings and statistics to a database outside HomeSM, such
+  as InfluxDB. state says whether it writes (writing), reads what it missed
+  from the built-in history (catching_up), waits for the database or for
+  HomeSM's API (waiting), or HomeSM refused its token (refused); the
+  module's health says why. written counts the lines written since the
+  module started.
+status: stable
+values:
+  - id: state
+    title: State
+    type: enum
+    options: [writing, catching_up, waiting, refused]
+    changes: on-change
+  - id: written
+    title: Written
+    type: integer
+    unit: count
+    changes: on-change
+suggests_kinds: [data_export]

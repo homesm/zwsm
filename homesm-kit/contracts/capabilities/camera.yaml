@@ -1,0 +1,60 @@
+id: camera
+title: Camera
+description: >
+  A camera that watches a place: what it detects in its picture, the
+  addresses of its video streams for other programs, and still pictures.
+  Motion is something moving in the picture; a person, a vehicle or an
+  animal is what the camera itself recognises, where it can. Each stays
+  true while the camera detects it and becomes false when it stops, after
+  a time the camera decides. A part lists the detections it reports. The
+  stream addresses (RTSP or RTSPS; HTTP or HTTPS for MJPEG or HLS) carry no
+  user name or password: a program that plays them signs in with an
+  account of the camera. A part
+  with the feature `snapshot` takes a still picture on `snapshot`: its
+  result `picture` is the address of the JPEG on this machine
+  (http://127.0.0.1:<port>/p/<token>.jpg), which its module serves for 10
+  minutes to programs on the same machine, such as the messages module. A
+  doorbell's press is the event of a part with button, a camera's
+  spotlight a part with onoff and level, its siren a part with siren.
+status: stable
+matter: {cluster: 0x0551, name: Camera AV Stream Management, note: "Detections follow Zone Management (0x0550), whose only trigger reason is motion: ZoneTriggered and ZoneStopped."}
+values:
+  - id: motion
+    title: Motion
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: person
+    title: Person
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: vehicle
+    title: Vehicle
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: animal
+    title: Animal
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: stream
+    title: Stream address
+    type: text
+    changes: on-change
+    optional: true
+  - id: small_stream
+    title: Smaller stream's address
+    type: text
+    changes: on-change
+    optional: true
+commands:
+  - id: snapshot
+    title: Take a still picture
+    feature: snapshot
+    result:
+      - {id: picture, type: text}
+features:
+  - {id: snapshot, title: Takes still pictures}
+suggests_kinds: [camera, doorbell]

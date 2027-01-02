@@ -1,0 +1,22 @@
+id: button
+title: Button
+description: >
+  A button that sends events when pressed. A remote with several buttons
+  has one part per button.
+status: stable
+matter: {cluster: 0x003B, name: Switch, feature: MomentarySwitch}
+events:
+  - id: pressed
+    title: Pressed
+  - id: multi_pressed
+    title: Pressed several times
+    data:
+      - {id: count, type: integer, min: 2, max: 10}
+  - id: long_pressed
+    title: Held down
+  - id: released
+    title: Released after holding
+features:
+  - {id: multi_press, title: Counts quick presses}
+  - {id: long_press, title: Reports holding}
+suggests_kinds: [remote, switch]

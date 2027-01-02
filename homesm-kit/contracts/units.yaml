@@ -1,0 +1,108 @@
+# Units. Values are stored in the unit named for their quantity under
+# "stored"; a person's preferred unit is applied only when a value is shown.
+# Conversion to the stored unit: stored = value * factor + offset.
+format: 1
+quantities:
+  - {id: ratio, stored: percent}
+  - {id: temperature, stored: celsius}
+  - {id: color_temperature, stored: kelvin}
+  - {id: illuminance, stored: lux}
+  - {id: power, stored: watt}
+  - {id: energy, stored: watt_hour}
+  - {id: voltage, stored: volt}
+  - {id: current, stored: ampere}
+  - {id: signal, stored: dbm}
+  - {id: time, stored: second}
+  - {id: concentration, stored: ppm}
+  - {id: mass_concentration, stored: microgram_per_cubic_metre}
+  - {id: pressure, stored: hectopascal}
+  - {id: count, stored: count}
+  - {id: data, stored: byte}
+  - {id: data_rate, stored: bit_per_second}
+  - {id: speed, stored: metre_per_second}
+  - {id: angle, stored: degree}
+  - {id: precipitation, stored: millimetre}
+  - {id: carbon_intensity, stored: gram_per_kilowatt_hour}
+  - {id: length, stored: metre}
+  - {id: energy_price, stored: money_per_kilowatt_hour}
+  - {id: money, stored: money}
+  - {id: volume, stored: litre}
+  - {id: volume_flow, stored: litre_per_minute}
+  - {id: frequency, stored: hertz}
+  - {id: mass, stored: kilogram}
+  - {id: sound_level, stored: decibel}
+  - {id: irradiance, stored: watt_per_square_metre}
+  - {id: calorific_value, stored: kilowatt_hour_per_cubic_metre}
+units:
+  - {id: percent, symbol: "%", quantity: ratio, factor: 1, offset: 0}
+  - {id: celsius, symbol: "°C", quantity: temperature, factor: 1, offset: 0}
+  - {id: fahrenheit, symbol: "°F", quantity: temperature, factor: 0.5555555555555556, offset: -17.77777777777778}
+  - {id: kelvin, symbol: "K", quantity: color_temperature, factor: 1, offset: 0}
+  - {id: lux, symbol: "lx", quantity: illuminance, factor: 1, offset: 0}
+  - {id: watt, symbol: "W", quantity: power, factor: 1, offset: 0}
+  - {id: kilowatt, symbol: "kW", quantity: power, factor: 1000, offset: 0}
+  - {id: watt_hour, symbol: "Wh", quantity: energy, factor: 1, offset: 0}
+  - {id: kilowatt_hour, symbol: "kWh", quantity: energy, factor: 1000, offset: 0}
+  - {id: megajoule, symbol: "MJ", quantity: energy, factor: 277.77777777777777, offset: 0}
+  - {id: gigajoule, symbol: "GJ", quantity: energy, factor: 277777.77777777775, offset: 0}
+  - {id: volt, symbol: "V", quantity: voltage, factor: 1, offset: 0}
+  - {id: ampere, symbol: "A", quantity: current, factor: 1, offset: 0}
+  - {id: dbm, symbol: "dBm", quantity: signal, factor: 1, offset: 0}
+  - {id: millisecond, symbol: "ms", quantity: time, factor: 0.001, offset: 0}
+  - {id: second, symbol: "s", quantity: time, factor: 1, offset: 0}
+  - {id: minute, symbol: "min", quantity: time, factor: 60, offset: 0}
+  - {id: hour, symbol: "h", quantity: time, factor: 3600, offset: 0}
+  - {id: ppm, symbol: "ppm", quantity: concentration, factor: 1, offset: 0}
+  - {id: ppb, symbol: "ppb", quantity: concentration, factor: 0.001, offset: 0}
+  - {id: microgram_per_cubic_metre, symbol: "µg/m³", quantity: mass_concentration, factor: 1, offset: 0}
+  - {id: hectopascal, symbol: "hPa", quantity: pressure, factor: 1, offset: 0}
+  - {id: millibar, symbol: "mbar", quantity: pressure, factor: 1, offset: 0}
+  - {id: kilopascal, symbol: "kPa", quantity: pressure, factor: 10, offset: 0}
+  - {id: inch_of_mercury, symbol: "inHg", quantity: pressure, factor: 33.86389, offset: 0}
+  - {id: count, symbol: "", quantity: count, factor: 1, offset: 0}
+  - {id: byte, symbol: "B", quantity: data, factor: 1, offset: 0}
+  - {id: kilobyte, symbol: "kB", quantity: data, factor: 1000, offset: 0}
+  - {id: megabyte, symbol: "MB", quantity: data, factor: 1000000, offset: 0}
+  - {id: gigabyte, symbol: "GB", quantity: data, factor: 1000000000, offset: 0}
+  - {id: terabyte, symbol: "TB", quantity: data, factor: 1000000000000, offset: 0}
+  - {id: bit_per_second, symbol: "bit/s", quantity: data_rate, factor: 1, offset: 0}
+  - {id: kilobit_per_second, symbol: "kbit/s", quantity: data_rate, factor: 1000, offset: 0}
+  - {id: megabit_per_second, symbol: "Mbit/s", quantity: data_rate, factor: 1000000, offset: 0}
+  - {id: gigabit_per_second, symbol: "Gbit/s", quantity: data_rate, factor: 1000000000, offset: 0}
+  - {id: metre_per_second, symbol: "m/s", quantity: speed, factor: 1, offset: 0}
+  - {id: kilometre_per_hour, symbol: "km/h", quantity: speed, factor: 0.2777777777777778, offset: 0}
+  - {id: mile_per_hour, symbol: "mph", quantity: speed, factor: 0.44704, offset: 0}
+  - {id: degree, symbol: "°", quantity: angle, factor: 1, offset: 0}
+  - {id: millimetre, symbol: "mm", quantity: precipitation, factor: 1, offset: 0}
+  - {id: inch, symbol: "in", quantity: precipitation, factor: 25.4, offset: 0}
+  - {id: gram_per_kilowatt_hour, symbol: "g/kWh", quantity: carbon_intensity, factor: 1, offset: 0}
+  - {id: metre, symbol: "m", quantity: length, factor: 1, offset: 0}
+  - {id: centimetre, symbol: "cm", quantity: length, factor: 0.01, offset: 0}
+  - {id: kilometre, symbol: "km", quantity: length, factor: 1000, offset: 0}
+  - {id: mile, symbol: "mi", quantity: length, factor: 1609.344, offset: 0}
+  - {id: foot, symbol: "ft", quantity: length, factor: 0.3048, offset: 0}
+  # A price is in a currency the value gives beside it (electricity_price's
+  # currency): one of its units, or a hundredth of one (a cent, a centime), per kWh.
+  - {id: money_per_kilowatt_hour, symbol: "/kWh", quantity: energy_price, factor: 1, offset: 0}
+  - {id: hundredth_per_kilowatt_hour, symbol: "c/kWh", quantity: energy_price, factor: 0.01, offset: 0}
+  # An amount of money, in a currency the value gives beside it (home_energy's
+  # currency), as a price is.
+  - {id: money, symbol: "", quantity: money, factor: 1, offset: 0}
+  - {id: litre, symbol: "L", quantity: volume, factor: 1, offset: 0}
+  - {id: millilitre, symbol: "mL", quantity: volume, factor: 0.001, offset: 0}
+  - {id: cubic_metre, symbol: "m³", quantity: volume, factor: 1000, offset: 0}
+  - {id: gallon, symbol: "gal", quantity: volume, factor: 3.785411784, offset: 0}
+  - {id: cubic_foot, symbol: "ft³", quantity: volume, factor: 28.316846592, offset: 0}
+  - {id: litre_per_minute, symbol: "L/min", quantity: volume_flow, factor: 1, offset: 0}
+  - {id: litre_per_hour, symbol: "L/h", quantity: volume_flow, factor: 0.016666666666666666, offset: 0}
+  - {id: cubic_metre_per_hour, symbol: "m³/h", quantity: volume_flow, factor: 16.666666666666668, offset: 0}
+  - {id: gallon_per_minute, symbol: "gal/min", quantity: volume_flow, factor: 3.785411784, offset: 0}
+  - {id: hertz, symbol: "Hz", quantity: frequency, factor: 1, offset: 0}
+  - {id: kilohertz, symbol: "kHz", quantity: frequency, factor: 1000, offset: 0}
+  - {id: kilogram, symbol: "kg", quantity: mass, factor: 1, offset: 0}
+  - {id: gram, symbol: "g", quantity: mass, factor: 0.001, offset: 0}
+  - {id: pound, symbol: "lb", quantity: mass, factor: 0.45359237, offset: 0}
+  - {id: decibel, symbol: "dB", quantity: sound_level, factor: 1, offset: 0}
+  - {id: watt_per_square_metre, symbol: "W/m²", quantity: irradiance, factor: 1, offset: 0}
+  - {id: kilowatt_hour_per_cubic_metre, symbol: "kWh/m³", quantity: calorific_value, factor: 1, offset: 0}
+  - {id: megajoule_per_cubic_metre, symbol: "MJ/m³", quantity: calorific_value, factor: 0.2777777777777778, offset: 0}

@@ -1,0 +1,18 @@
+id: carbon_intensity
+title: Carbon intensity
+description: >
+  How much greenhouse gas the electricity drawn from the grid now emits, in
+  grams of carbon dioxide equivalent per kilowatt-hour, counted over the
+  whole life of the power plants.
+status: stable
+values:
+  - id: intensity
+    title: Carbon intensity
+    type: number
+    unit: gram_per_kilowatt_hour
+    min: 0
+    max: 3000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [power_grid]

@@ -1,0 +1,43 @@
+id: storage
+title: Storage
+description: >
+  Space on a file system: how much is free for programs to use, how much is
+  used, and how much there is in all.
+status: stable
+values:
+  - id: free
+    title: Free space
+    type: number
+    unit: byte
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+  - id: used
+    title: Used space
+    type: number
+    unit: byte
+    min: 0
+    decimals: 0
+    optional: true
+    changes: periodic
+    statistics: measurement
+  - id: total
+    title: Space in all
+    type: number
+    unit: byte
+    min: 0
+    decimals: 0
+    optional: true
+    changes: on-change
+  - id: usage
+    title: Space used
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    optional: true
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [computer]

@@ -1,0 +1,32 @@
+id: fan
+title: Fan
+description: >
+  How fast a fan turns, and its mode where it has one. On and off is the
+  onoff capability of the same part.
+status: stable
+matter: {cluster: 0x0202, name: Fan Control}
+values:
+  - id: speed
+    title: Speed
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    step: 1
+    changes: on-change
+  - id: mode
+    title: Mode
+    type: enum
+    options_from_device: true
+    changes: on-change
+    optional: true
+commands:
+  - id: set_speed
+    title: Set the speed
+    args:
+      - {id: speed, type: number, unit: percent, min: 0, max: 100, required: true}
+  - id: set_mode
+    title: Set the mode
+    args:
+      - {id: mode, type: enum, required: true}
+suggests_kinds: [fan, air_purifier]

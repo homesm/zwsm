@@ -1,0 +1,33 @@
+id: battery
+title: Battery
+description: >
+  The battery of a device that runs on batteries or that it keeps running
+  (a sensor's, a remote's, a UPS's): the device's own battery. A home
+  battery, which stores the home's energy, is `energy_storage`, never this.
+status: stable
+matter: {cluster: 0x002F, name: Power Source, feature: Battery}
+values:
+  - id: level
+    title: Battery level
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: low
+    title: Battery low
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: voltage
+    title: Battery voltage
+    type: number
+    unit: volt
+    min: 0
+    max: 60
+    decimals: 2
+    changes: periodic
+    optional: true
+category: diagnostic

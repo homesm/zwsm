@@ -1,0 +1,13 @@
+id: occupancy
+title: Presence in a room
+description: >
+  Whether a sensor detects someone: motion, or presence by radar. The
+  sensor decides how long "occupied" lasts after the last motion.
+status: stable
+matter: {cluster: 0x0406, name: Occupancy Sensing}
+values:
+  - id: occupied
+    title: Occupied
+    type: boolean
+    changes: on-change
+suggests_kinds: [motion_sensor]

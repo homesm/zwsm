@@ -1,0 +1,11 @@
+id: identify
+title: Identify
+description: Makes the device show itself, by blinking or beeping, so it can be found.
+status: stable
+matter: {cluster: 0x0003, name: Identify}
+commands:
+  - id: identify
+    title: Identify
+    args:
+      - {id: duration, type: duration, required: false, max: PT5M}
+category: config

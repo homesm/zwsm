@@ -1,0 +1,25 @@
+[package]
+name = "zwsm-driver"
+description = "zwsm: the Z-Wave controller driver: link, Serial API, nodes, interviews, security"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+zwsm-proto.workspace = true
+tokio.workspace = true
+tokio-serial.workspace = true
+socket2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+getrandom.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["test-util", "io-util", "rt", "rt-multi-thread", "macros", "time", "net"] }
+zwsm-emulator.workspace = true

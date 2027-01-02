@@ -1,0 +1,73 @@
+id: target_position
+title: Position of someone moving
+description: >
+  Where a sensor that follows people sees one of them: a radar such as the
+  HLK-LD2450, which follows up to three at once. A sensor has one part per
+  person it can follow (target_1, target_2 and on), each with this
+  capability. present says whether that part follows someone now; while it
+  does, x and y say where, from the sensor: y straight out, the way the
+  sensor faces, and x across, positive to its right and negative to its
+  left as seen from the sensor looking out. speed is how fast the person
+  moves away from the sensor (negative: towards it). A part with no one in
+  it has no x, y or speed. field and range are the sensor's own: the
+  angle it sees across, its middle straight out, and how far it sees,
+  where its module knows them. The radar may follow a pet, a curtain in a
+  draught or a fan as well: a target is something that moves like a
+  person. present, x, y and speed are live: they reach screens at most 5
+  times a second, the latest of each, and are never kept: not in history,
+  the activity log, the stored last values or a backup, and no rule uses
+  them.
+status: stable
+values:
+  - id: present
+    title: Someone there
+    type: boolean
+    changes: on-change
+    live: true
+  - id: x
+    title: Across
+    type: number
+    unit: metre
+    min: -20
+    max: 20
+    decimals: 2
+    changes: on-change
+    live: true
+  - id: y
+    title: Ahead
+    type: number
+    unit: metre
+    min: 0
+    max: 20
+    decimals: 2
+    changes: on-change
+    live: true
+  - id: speed
+    title: Speed
+    type: number
+    unit: metre_per_second
+    min: -20
+    max: 20
+    decimals: 2
+    optional: true
+    changes: on-change
+    live: true
+  - id: field
+    title: Field of view
+    type: number
+    unit: degree
+    min: 1
+    max: 360
+    decimals: 0
+    optional: true
+    changes: on-change
+  - id: range
+    title: Range
+    type: number
+    unit: metre
+    min: 0.1
+    max: 20
+    decimals: 1
+    optional: true
+    changes: on-change
+suggests_kinds: [motion_sensor]

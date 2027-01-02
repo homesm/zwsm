@@ -1,0 +1,105 @@
+id: ev_charger
+title: EV charger
+description: >
+  A charger for electric cars (a wallbox, or one of its connectors), as its
+  own protocol or a charging manager tells: its state, whether a car is
+  plugged in, the power it gives now, the energy of the current or last
+  session and the energy it gave in all, the most current it may give, and
+  where its source has them, its charging modes (the part's limit `mode`).
+  The states follow a connector's: `available` (no car), `preparing` (a car
+  plugged in or a session asked for, not charging yet), `charging`,
+  `suspended_by_car` (the charger offers power, the car takes none),
+  `suspended_by_charger` (the charger holds back, as its limit or its manager
+  says), `finishing` (the session ended, the car is still plugged in),
+  `reserved`, `unavailable` (taken out of service) and `faulted`. A value the
+  source does not give is never reported; the car's own charge is the car's
+  (`vehicle`), never the charger's. `start` and `stop` start and stop
+  charging the car plugged in; `set_current_limit` (feature
+  `current_limit`) sets the most current per phase, in amperes, the charger
+  gives; `set_mode` (feature `modes`) chooses one of its source's modes;
+  `disable` and `enable` (feature `availability`) take it out of service
+  and put it back. A part without the feature refuses the command (1002).
+  The outcome is `confirmed` once the charger or its manager reports what
+  the command leads to.
+status: stable
+matter: {cluster: 0x0099, name: Energy EVSE, note: "Matter's states are fewer: not plugged in, plugged in without and with demand, charging, session ending, fault."}
+values:
+  - id: state
+    title: State
+    type: enum
+    options: [available, preparing, charging, suspended_by_car, suspended_by_charger, finishing, reserved, unavailable, faulted]
+    changes: on-change
+  - id: plugged
+    title: A car plugged in
+    type: boolean
+    changes: on-change
+    optional: true
+  - id: power
+    title: Charging power
+    type: number
+    unit: watt
+    min: 0
+    max: 1000000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+    optional: true
+  - id: session_energy
+    title: This session
+    type: number
+    unit: watt_hour
+    min: 0
+    max: 1000000
+    decimals: 0
+    changes: periodic
+    optional: true
+  - id: energy
+    title: Energy charged
+    type: number
+    unit: watt_hour
+    min: 0
+    decimals: 0
+    changes: periodic
+    statistics: total
+    optional: true
+  - id: current_limit
+    title: Current limit
+    type: number
+    unit: ampere
+    min: 0
+    max: 80
+    decimals: 1
+    changes: on-change
+    optional: true
+  - id: mode
+    title: Mode
+    type: enum
+    options_from_device: true
+    changes: on-change
+    optional: true
+commands:
+  - id: start
+    title: Start charging
+  - id: stop
+    title: Stop charging
+  - id: set_current_limit
+    title: Set the current limit
+    feature: current_limit
+    args:
+      - {id: current_limit, type: number, unit: ampere, min: 6, max: 32, required: true}
+  - id: set_mode
+    title: Set the mode
+    feature: modes
+    args:
+      - {id: mode, type: enum, required: true}
+  - id: disable
+    title: Take out of service
+    feature: availability
+  - id: enable
+    title: Put back in service
+    feature: availability
+features:
+  - {id: current_limit, title: Sets the most current it gives}
+  - {id: modes, title: Charges in its source's modes}
+  - {id: availability, title: Is taken out of service and put back}
+suggests_kinds: [ev_charger]

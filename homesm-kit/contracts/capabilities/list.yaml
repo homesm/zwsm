@@ -1,0 +1,85 @@
+id: list
+title: List
+description: >
+  A shopping list, a to-do list or a list of chores of the home's own: items
+  with a text, a done mark, an optional due date or time, who added each and
+  who ticked it off. Its values count the items; an item added, ticked off,
+  removed or falling due is an event with the item's text and, when a person
+  or a wall panel did it, who (by: a person's id, u_…, or a wall panel's,
+  pn_…). add brings back an item the list has ticked off or remembers rather
+  than adding it twice; reopen puts an item ticked off back to do; remove
+  takes one item off; clear_done removes every item that is done. On a
+  shopping list an item may have a quantity, and trip_started and
+  trip_ended say when someone goes to the shops and comes back (by: the
+  shopper when it started; who ended it, absent when it ended by itself).
+  On a to-do list or a list of chores, an item for several people sends
+  item_done for each share ticked off; one that repeats sends item_done
+  each time it is ticked off and stays to do with its next due date, so
+  due, not open, says whether it is done for now.
+status: stable
+values:
+  - id: open
+    title: Items to do
+    type: number
+    unit: count
+    min: 0
+    decimals: 0
+    changes: on-change
+  - id: due
+    title: Items due
+    type: number
+    unit: count
+    min: 0
+    decimals: 0
+    changes: on-change
+commands:
+  - id: add
+    title: Add an item
+    args:
+      - {id: text, type: text, required: true}
+      - {id: due, type: instant, required: false}
+      - {id: due_in, type: duration, required: false, max: P366D}
+      - {id: quantity, type: text, required: false}
+  - id: mark_done
+    title: Tick an item off
+    args:
+      - {id: text, type: text, required: true}
+  - id: reopen
+    title: Put an item back to do
+    args:
+      - {id: text, type: text, required: true}
+  - id: remove
+    title: Remove an item
+    args:
+      - {id: text, type: text, required: true}
+  - id: clear_done
+    title: Remove what is done
+events:
+  - id: item_added
+    title: Item added
+    data:
+      - {id: text, type: text}
+      - {id: by, type: text}
+  - id: item_done
+    title: Item ticked off
+    data:
+      - {id: text, type: text}
+      - {id: by, type: text}
+  - id: item_removed
+    title: Item removed
+    data:
+      - {id: text, type: text}
+      - {id: by, type: text}
+  - id: item_due
+    title: Item due
+    data:
+      - {id: text, type: text}
+  - id: trip_started
+    title: Gone shopping
+    data:
+      - {id: by, type: text}
+  - id: trip_ended
+    title: Back from shopping
+    data:
+      - {id: by, type: text}
+suggests_kinds: [list]

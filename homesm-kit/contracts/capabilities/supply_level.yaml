@@ -1,0 +1,25 @@
+id: supply_level
+title: Supply level
+description: >
+  How much is left of something a device uses up and that is then
+  replaced: a printer's ink or toner, a filter. The level is the share
+  left, when the device can tell; the state says whether it is fine, low
+  or used up, as the device judges it.
+status: stable
+matter: {cluster: 0x0071, name: HEPA Filter Monitoring, note: "The meaning of Matter's resource monitoring clusters (0x0071, 0x0072 and the others like them): Condition is level; ChangeIndication's OK, Warning and Critical are ok, low and empty."}
+values:
+  - id: state
+    title: Supply
+    type: enum
+    options: [ok, low, empty]
+    changes: on-change
+  - id: level
+    title: Left
+    type: number
+    unit: percent
+    min: 0
+    max: 100
+    decimals: 0
+    changes: periodic
+    optional: true
+suggests_kinds: [printer, air_purifier]

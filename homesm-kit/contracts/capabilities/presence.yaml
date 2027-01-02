@@ -1,0 +1,30 @@
+id: presence
+title: Presence of a tag
+description: >
+  Whether a tag, a beacon or a phone is near: heard by the machine within
+  the time its module states. The distance is a rough estimate from the
+  strength of the signal, good for "near" and "far" only: walls and bodies
+  weaken a signal as much as distance does. How long the module waits
+  without hearing it before present turns false is its away_after, where the
+  module states it, so a person's page can say how long leaving takes.
+status: stable
+values:
+  - id: present
+    title: Present
+    type: boolean
+    changes: on-change
+  - id: distance
+    title: Distance
+    type: number
+    unit: metre
+    min: 0
+    max: 100
+    decimals: 1
+    optional: true
+    changes: periodic
+  - id: away_after
+    title: Away after
+    type: duration
+    optional: true
+    changes: on-change
+suggests_kinds: [tag]

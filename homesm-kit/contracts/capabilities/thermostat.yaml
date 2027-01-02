@@ -1,0 +1,44 @@
+id: thermostat
+title: Thermostat
+description: >
+  Keeps a room at a set temperature by heating or cooling: a thermostat, a
+  radiator valve, an air conditioner. The measured temperature is the
+  temperature_measurement capability of the same part. What it is doing now
+  includes drying (removing moisture), defrosting (a heat pump or air
+  conditioner melting the ice on its outdoor unit, during which it stops
+  heating for some minutes) and preheating (warming up before it blows).
+status: stable
+matter: {cluster: 0x0201, name: Thermostat, note: "Matter stores hundredths of a degree Celsius and separate heating and cooling setpoints."}
+values:
+  - id: setpoint
+    title: Set to
+    type: number
+    unit: celsius
+    min: 4
+    max: 35
+    step: 0.5
+    decimals: 1
+    changes: on-change
+    limits_from_device: true
+  - id: mode
+    title: Mode
+    type: enum
+    options: [off, heat, cool, auto, fan_only, dry]
+    changes: on-change
+    limits_from_device: true
+  - id: action
+    title: Doing now
+    type: enum
+    options: [idle, heating, cooling, fan, drying, defrosting, preheating]
+    changes: on-change
+    optional: true
+commands:
+  - id: set_setpoint
+    title: Set the temperature
+    args:
+      - {id: setpoint, type: number, unit: celsius, min: 4, max: 35, required: true}
+  - id: set_mode
+    title: Set the mode
+    args:
+      - {id: mode, type: enum, options: [off, heat, cool, auto, fan_only, dry], required: true}
+suggests_kinds: [thermostat, radiator_valve, air_conditioner]

@@ -1,0 +1,18 @@
+id: infrared
+title: Infrared button
+description: >
+  A button of an infrared remote that a hub or a universal remote has
+  learned. Sending it does what pressing the button on the remote does; the
+  device that learned it reports when it sees the remote send it, where it
+  can hear it. A device controlled this way has one part per learned
+  button. Infrared gives no answer, so a sent command is never confirmed.
+status: stable
+commands:
+  - id: send
+    title: Send
+    args:
+      - {id: repeat, type: integer, required: false, unit: count, min: 1, max: 20}
+events:
+  - id: received
+    title: Seen from the remote
+suggests_kinds: [tv, air_conditioner, fan, speaker, media_player, light]

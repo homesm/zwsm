@@ -1,0 +1,18 @@
+id: media_library
+title: Media library
+description: >
+  The music, films and pictures a media server on the home network holds,
+  in its folders, such as a NAS's DLNA server. A screen browses them
+  folder by folder (the API's library of a device, which asks the module
+  with library.browse) and plays an item on a media player with the
+  feature play_url (media_playback's play_url), with the item's address.
+  items is how many entries the library's top folder holds.
+status: stable
+values:
+  - id: items
+    title: Entries at the top
+    type: integer
+    unit: count
+    min: 0
+    changes: on-change
+suggests_kinds: [media_server]

@@ -1,0 +1,21 @@
+id: alarm_panel
+title: Alarm system
+description: An alarm system that is armed and disarmed, and goes off.
+status: stable
+values:
+  - id: state
+    title: Alarm
+    type: enum
+    options: [disarmed, armed_home, armed_away, armed_night, arming, pending, triggered]
+    changes: on-change
+commands:
+  - id: arm
+    title: Arm
+    args:
+      - {id: mode, type: enum, options: [armed_home, armed_away, armed_night], required: true}
+  - id: disarm
+    title: Disarm
+events:
+  - id: triggered
+    title: Went off
+suggests_kinds: [alarm]

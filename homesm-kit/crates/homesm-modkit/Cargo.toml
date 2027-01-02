@@ -1,0 +1,66 @@
+[package]
+name = "homesm-modkit"
+description = "HomeSM: the module side of the module protocol, for modules written in Rust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+homesm-base.workspace = true
+homesm-protocol.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+tracing.workspace = true
+# `span::Current`, which `tracing` does not re-export, for the logger's current span.
+tracing-core.workspace = true
+sha2.workspace = true
+# SSDP: a socket on port 1900 shared with other programs (SO_REUSEADDR).
+socket2.workspace = true
+# HTTPS for modules that reach services on the internet (feature `https`, off
+# unless a module asks for it): hyper's client, rustls with homesm-tls's rules, the machine's
+# own root certificates, gzip bodies.
+hyper = { workspace = true, optional = true }
+hyper-util = { workspace = true, optional = true }
+http-body-util = { workspace = true, optional = true }
+bytes = { workspace = true, optional = true }
+homesm-tls = { workspace = true, optional = true }
+rustls = { workspace = true, optional = true }
+tokio-rustls = { workspace = true, optional = true }
+rustls-native-certs = { workspace = true, optional = true }
+miniz_oxide = { workspace = true, optional = true }
+# XML of devices on the home network (feature `xml`).
+quick-xml = { workspace = true, optional = true }
+
+[target.'cfg(unix)'.dependencies]
+nix.workspace = true
+
+[features]
+# `homesm_modkit::https`, a module's HTTPS client (docs/development/dependencies.md).
+https = [
+  "dep:hyper",
+  "dep:hyper-util",
+  "dep:http-body-util",
+  "dep:bytes",
+  "dep:homesm-tls",
+  "dep:rustls",
+  "dep:tokio-rustls",
+  "dep:rustls-native-certs",
+  "dep:miniz_oxide",
+]
+# `homesm_modkit::pictures`, a camera module's still pictures served on this machine.
+pictures = ["dep:hyper", "hyper/server", "dep:hyper-util", "dep:http-body-util", "dep:bytes"]
+# `homesm_modkit::xml`, a reader for what devices send in XML.
+xml = ["dep:quick-xml"]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "test-util"] }
+# The tests' own certificate for a server over HTTPS on this machine.
+rcgen.workspace = true
+
+[lints]
+workspace = true

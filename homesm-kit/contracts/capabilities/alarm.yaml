@@ -1,0 +1,54 @@
+id: alarm
+title: Wake-up alarm
+description: >
+  One person's wake-up alarm, a helper of the home's own that follows their
+  calendar: it rings at the weekday's time, skips the days of the types it
+  is set to skip (that person's vacation, days off and public holidays),
+  and rings earlier for an early first event. state is off, ringing or
+  snoozed; next is the next ring and why it is then (time, or early_event
+  for an early first event); ahead is that many minutes before next, for
+  heating and the like; snoozed_until is when a snoozed alarm rings again;
+  skip_next drops the next ring and then clears itself. No value carries
+  an event's title or anything else of a person's calendar. snooze rings
+  again after the alarm's snooze minutes, stop ends a ring, skip sets
+  skip_next, ring rings now to try it out, as a real ring does.
+status: stable
+values:
+  - id: state
+    title: Alarm
+    type: enum
+    options: [off, ringing, snoozed]
+    changes: on-change
+  - id: next
+    title: Next ring
+    type: instant
+    changes: on-change
+  - id: ahead
+    title: Before the next ring
+    type: instant
+    changes: on-change
+  - id: why
+    title: Why then
+    type: enum
+    options: [time, early_event]
+    changes: on-change
+  - id: snoozed_until
+    title: Snoozed until
+    type: instant
+    changes: on-change
+  - id: skip_next
+    title: Skips the next ring
+    type: boolean
+    changes: on-change
+commands:
+  - id: snooze
+    title: Snooze
+  - id: stop
+    title: Stop
+  - id: skip
+    title: Skip the next ring or not
+    args:
+      - {id: skip_next, type: boolean, required: true}
+  - id: ring
+    title: Ring now
+suggests_kinds: [helper]

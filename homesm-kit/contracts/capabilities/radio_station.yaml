@@ -1,0 +1,34 @@
+id: radio_station
+title: Radio station
+description: >
+  A radio station on the internet that the home keeps, from a directory of
+  stations; one part per station. url is the address of the station's stream
+  as the directory gave it last, for a media player with the feature
+  play_url (media_playback's play_url). tune asks the directory for the
+  address again and is counted there as someone starting to listen, as the
+  directory asks of every program that plays its stations; url then holds
+  the address it gave. codec and bitrate are what the directory found when
+  it last checked the stream.
+status: stable
+values:
+  - id: url
+    title: Stream address
+    type: text
+    changes: on-change
+  - id: codec
+    title: Format
+    type: text
+    changes: on-change
+    optional: true
+  - id: bitrate
+    title: Bit rate
+    type: number
+    unit: bit_per_second
+    min: 0
+    decimals: 0
+    changes: on-change
+    optional: true
+commands:
+  - id: tune
+    title: Tune in
+suggests_kinds: [radio]

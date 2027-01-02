@@ -1,0 +1,23 @@
+id: web_value
+title: Value from the web
+description: >
+  A value read from an address a person gave: one field of a JSON answer,
+  or the whole answer as text. text is the value as text (at most 255
+  characters); number is the same value when it is a number, a plain number
+  without a unit, and none otherwise. fetch reads the address now.
+status: stable
+values:
+  - id: text
+    title: Text
+    type: text
+    changes: on-change
+  - id: number
+    title: Number
+    type: number
+    unit: count
+    changes: on-change
+    statistics: measurement
+commands:
+  - id: fetch
+    title: Fetch now
+suggests_kinds: [web_value]

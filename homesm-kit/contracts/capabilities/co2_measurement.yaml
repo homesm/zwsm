@@ -1,0 +1,16 @@
+id: co2_measurement
+title: Carbon dioxide
+description: The concentration of carbon dioxide in the air.
+status: stable
+matter: {cluster: 0x040D, name: Carbon Dioxide Concentration Measurement}
+values:
+  - id: co2
+    title: Carbon dioxide
+    type: number
+    unit: ppm
+    min: 0
+    max: 40000
+    decimals: 0
+    changes: periodic
+    statistics: measurement
+suggests_kinds: [air_quality_sensor, climate_sensor]

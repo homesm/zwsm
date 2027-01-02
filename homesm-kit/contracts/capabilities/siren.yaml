@@ -1,0 +1,32 @@
+id: siren
+title: Siren
+description: >
+  Makes a loud sound or flashes to warn, until stopped or for a time. A
+  siren with tones of its own (the feature tones) lists them and sounds the
+  one asked for: a tone that repeats, such as an alarm, until stopped or for
+  the duration; a short one, such as a chime or a doorbell, once, or over
+  and over for the duration when one is given. Its tone is the one it sounds
+  or sounded last.
+status: stable
+values:
+  - id: active
+    title: Sounding
+    type: boolean
+    changes: on-change
+  - id: tone
+    title: Tone
+    type: enum
+    options_from_device: true
+    optional: true
+    changes: on-change
+commands:
+  - id: start
+    title: Sound
+    args:
+      - {id: duration, type: duration, required: false, max: PT30M}
+      - {id: tone, type: enum, required: false}
+  - id: stop
+    title: Stop
+features:
+  - {id: tones, title: "Sounds tones of its own, such as a chime or an alarm"}
+suggests_kinds: [siren]
